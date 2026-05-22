@@ -1,0 +1,20 @@
+stages:
+  - test
+
+# Use Ubuntu-based Python image with build essentials
+image: python:3.11
+
+before_script:
+  # Install system dependencies
+  - apt-get update -qq
+  - apt-get install -y -qq build-essential cmake libssl-dev libgmp-dev pkg-config
+  # Install Python dependencies
+  - python -m pip install --upgrade pip setuptools wheel pybind11
+  # - python -m pybind11 --cmakedir
+
+
+# Test stage
+test:
+  stage: test
+  script:
+    - make test-all

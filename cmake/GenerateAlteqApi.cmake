@@ -1,0 +1,22 @@
+if(NOT DEFINED OUTPUT_FILE)
+    message(FATAL_ERROR "OUTPUT_FILE is required")
+endif()
+if(NOT DEFINED ALTEQ_REF_DIR)
+    message(FATAL_ERROR "ALTEQ_REF_DIR is required")
+endif()
+if(NOT DEFINED ALTEQ_API)
+    message(FATAL_ERROR "ALTEQ_API is required")
+endif()
+
+set(HEAD_FILE "${ALTEQ_REF_DIR}/api/head_api.h")
+set(PARAM_FILE "${ALTEQ_REF_DIR}/api/api_${ALTEQ_API}.h")
+set(TAIL_FILE "${ALTEQ_REF_DIR}/api/tail_api.h")
+
+if(NOT EXISTS "${PARAM_FILE}")
+    message(FATAL_ERROR "Unsupported ALTEQ_API=${ALTEQ_API}; expected one of fe1, fe3, fe5, lp1, lp3, lp5")
+endif()
+
+file(READ "${HEAD_FILE}" HEAD_CONTENT)
+file(READ "${PARAM_FILE}" PARAM_CONTENT)
+file(READ "${TAIL_FILE}" TAIL_CONTENT)
+file(WRITE "${OUTPUT_FILE}" "${HEAD_CONTENT}${PARAM_CONTENT}${TAIL_CONTENT}")

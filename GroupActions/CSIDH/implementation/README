@@ -1,0 +1,34 @@
+
+To build the Python curve-action module, run:
+
+    make csidh_py
+
+By default the Makefile uses optimized assembly arithmetic when both
+pBITS/uint.s and pBITS/fp.s exist and the platform supports the bundled
+x86-64 assembly.  Override this selection with:
+
+    make CSIDH_USE_ASM=OFF csidh_py
+    make CSIDH_USE_ASM=ON csidh_py
+
+The build may be configured with other arguments:
+
+- BITS is one of the supported parameter sets.
+- UINT_IMPL is an unsigned integer implementation.
+- FP_IMPL is a finite field implementation.
+
+For example,
+
+    make BITS=1024
+
+builds the code with a 1024-bit parameter set, and
+
+    make UINT_IMPL=uint.c FP_IMPL=fp.c
+
+uses generic C arithmetic instead of assembly.
+
+
+Other parameter sets may be used by creating a
+directory modelled after the p512/ and p1024/
+folders, optionally including specialized uint.s
+and fp.s files for assembly arithmetic.  Else
+the generic C implementation will be used.

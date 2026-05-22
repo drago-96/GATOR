@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "heuristic": "balanced-log",
+    "description": "For each action and s, normalize log(presignature size) and log(pSign time) to [0,1], then minimize their sum. CSI-FiSh uses N=2 for extra s values beyond the measured sweep.",
+    "security_bits": 128
+  },
+  "actions": {
+    "csifish": {
+      "1": {"n": 8},
+      "2": {"n": 8},
+      "4": {"n": 8},
+      "8": {"n": 32},
+      "16": {"n": 16},
+      "32": {"n": 2},
+      "64": {"n": 2},
+      "128": {"n": 2},
+      "256": {"n": 2},
+      "512": {"n": 2},
+      "1024": {"n": 2}
+    },
+    "less": {
+      "1": {"n": 16},
+      "2": {"n": 32},
+      "4": {"n": 64},
+      "8": {"n": 32},
+      "16": {"n": 16},
+      "32": {"n": 32},
+      "64": {"n": 16}
+    },
+    "meds": {
+      "1": {"n": 32},
+      "2": {"n": 128},
+      "4": {"n": 64},
+      "8": {"n": 32},
+      "16": {"n": 64},
+      "32": {"n": 64},
+      "64": {"n": 128}
+    },
+    "alteq": {
+      "1": {"n": 32},
+      "2": {"n": 32},
+      "4": {"n": 64},
+      "8": {"n": 32},
+      "16": {"n": 64},
+      "32": {"n": 32},
+      "64": {"n": 128}
+    }
+  }
+}
