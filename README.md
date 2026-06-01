@@ -1,9 +1,12 @@
-# Adaptor Signature
+# GATOR implementation
 
-This repository contains a Python and C++ implementation of an adaptor-signature
-construction over several group actions. The Python code provides the reference
+This repository contains a Python and C++ implementation of the paper "GATOR: Group-Action AdapTOR Signatures via MPC-in-the-Head" by Nico Döttling, Manar Mohamed and Riccardo Zanotto. It is available on eprint at https://eprint.iacr.org/2026/1067.
+
+The Python code provides the reference
 protocol structure, while native pybind11 modules provide faster action and
 adaptor-signature backends for benchmarking.
+
+The original python implementation with the PPRF module, and the CSIDH and MEDS group actions has been written by Manar. The C++ protocol, and the modular bindings for the actions, and the additional LESS and ALTEQ actions have been implemented by Riccardo with the help of OpenAI's Codex.
 
 ## Requirements
 
