@@ -90,11 +90,15 @@ Bytes hash_row(
         serialize_row(params, row));
 }
 
+// Variant taking an already serialized public key. Serializing a large public
+// key (e.g. LESS with many keys) is expensive, so callers that derive many
+// challenges for the same key (the pre-signing rejection loop) serialize it
+// once and reuse the bytes. The hash input is identical to the overload below.
 template <class ActionT>
 std::vector<Challenge> derive_challenges(
     const Parameters<ActionT>& params,
     const Bytes& commitment_hash,
-    const PublicKey<ActionT>& pk,
+    const Bytes& pk_serialized,
     const std::string& message) {
     return derive_challenges_from_serialized_inputs(
         params.protocol_id,
@@ -102,8 +106,17 @@ std::vector<Challenge> derive_challenges(
         params.n,
         params.s,
         commitment_hash,
-        pk.serialize(params),
+        pk_serialized,
         message);
+}
+
+template <class ActionT>
+std::vector<Challenge> derive_challenges(
+    const Parameters<ActionT>& params,
+    const Bytes& commitment_hash,
+    const PublicKey<ActionT>& pk,
+    const std::string& message) {
+    return derive_challenges(params, commitment_hash, pk.serialize(params), message);
 }
 
 } // namespace adaptor_signature_c

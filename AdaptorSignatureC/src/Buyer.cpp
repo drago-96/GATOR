@@ -151,6 +151,11 @@ Presignature<ActionT> Buyer<ActionT>::presign(
     Bytes commitment_hash;
     std::vector<Challenge> challenge_vector;
 
+    // Serialize the public key once: the challenge is re-derived for every cut
+    // trial below, and re-serializing a large public key each time dominated
+    // pre-signing for large s (same hash input, so signatures are unchanged).
+    const Bytes public_key_serialized = public_key.serialize(this->parameters_);
+
     while (true) {
         profile.full_resample_count += 1;
         auto cheating_start = Clock::now();
@@ -208,7 +213,7 @@ Presignature<ActionT> Buyer<ActionT>::presign(
             challenge_vector = derive_challenges(
                 this->parameters_,
                 commitment_hash,
-                public_key,
+                public_key_serialized,
                 message);
             {
                 double seconds = elapsed_seconds(challenge_hash_start);
