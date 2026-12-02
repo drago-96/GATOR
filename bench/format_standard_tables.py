@@ -29,6 +29,8 @@ TIME_FIELDS = (
     ("sign_time_mean_seconds", "Sign"),
     ("verify_time_mean_seconds", "Ver"),
 )
+# pSign overhead over Sign, in percent.
+OVERHEAD_FIELD = "Ovh"
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -84,6 +86,11 @@ def format_standard_rows(rows: list[dict[str, str]], digits: int) -> list[dict[s
             formatted[target] = format_size(float(row[source]), digits)
         for source, target in TIME_FIELDS:
             formatted[target] = format_time(float(row[source]), digits)
+        # Relative pre-signing overhead over signing of the base scheme, in percent,
+        # computed from the unrounded means.
+        presign = float(row["presign_time_mean_seconds"])
+        sign = float(row["sign_time_mean_seconds"])
+        formatted[OVERHEAD_FIELD] = f"{100 * (presign / sign - 1):.1f}"
         out.append(formatted)
     return out
 
@@ -103,22 +110,28 @@ def macro_name(action_name: str) -> str:
 def write_latex_table(path: Path, *, action_name: str, table_csv: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     macro = macro_name(action_name)
-    columns = ["s", "N", "R"] + [target for _, target in SIZE_FIELDS] + [target for _, target in TIME_FIELDS]
+    columns = (
+        ["s", "N", "R"]
+        + [target for _, target in SIZE_FIELDS]
+        + [target for _, target in TIME_FIELDS]
+        + [OVERHEAD_FIELD]
+    )
     column_styles = [
         "  columns/s/.style={column name={$s$}, column type={c}},",
         "  columns/N/.style={column name={$N$}, column type={c}},",
-        "  columns/R/.style={column name={$R$}, column type={c|}},",
+        "  columns/R/.style={column name={$r$}, column type={c|}},",
         "  columns/sk/.style={column name={sk}, column type={c}},",
         "  columns/pk/.style={column name={pk}, column type={c}},",
         "  columns/pSig/.style={column name={pSig}, column type={c}},",
         "  columns/Sig/.style={column name={Sig}, column type={c|}},",
-        "  columns/KeyGen/.style={column name={KeyGen}, column type={c}},",
+        "  columns/KeyGen/.style={column name={KGen}, column type={c}},",
         "  columns/pSign/.style={column name={pSign}, column type={c}},",
         "  columns/pVer/.style={column name={pVer}, column type={c}},",
         "  columns/Adapt/.style={column name={Adapt}, column type={c}},",
         "  columns/Ext/.style={column name={Ext}, column type={c}},",
         "  columns/Sign/.style={column name={Sign}, column type={c}},",
         "  columns/Ver/.style={column name={Ver}, column type={c}},",
+        "  columns/Ovh/.style={column name={Ovh.}, column type={|c}},",
     ]
     path.write_text(
         "\n".join(
@@ -133,7 +146,7 @@ def write_latex_table(path: Path, *, action_name: str, table_csv: Path) -> None:
                 *column_styles,
                 f"]\\{macro}",
                 "",
-                "% Sizes are in kB; times are in ms.",
+                "% Sizes are in KiB; times are in ms; Ovh. is the pSign overhead over Sign in %.",
                 f"% {action_name}: formatted from {table_csv.with_name(action_name + '_standard_full.csv').name}.",
             ]
         )
