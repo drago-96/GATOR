@@ -8,7 +8,7 @@ from GroupActions.native_loader import load_native_module
 def load_alteq_py():
     return load_native_module(
         "alteq_action_py",
-        Path(__file__).resolve().parent / "implementation",
+        Path(__file__).resolve().parent,
         "make build-alteq",
     )
 

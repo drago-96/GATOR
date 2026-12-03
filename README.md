@@ -33,15 +33,18 @@ elsewhere, set `OPENSSL_DIR` or `OPENSSL_ROOT_DIR`.
 .
 |-- AS.py                  # Main access point for running protocols and selecting implementations
 |-- AdaptorSignature/      # Pure-Python signer, verifier, buyer, seller, and signature types
-|-- AdaptorSignatureC/     # Native C++ adaptor-signature implementation and pybind11 bindings
+|-- AdaptorSignatureC/     # Native C++ adaptor-signature implementation, one pybind11 module per action
 |   |-- include/
 |   `-- src/
 |-- GroupActions/          # Generic group-action interfaces and concrete action packages
-|   |-- ALTEQ/             # ALTEQ Python wrappers, C++ bindings, and reference C implementation
+|   |-- PROVENANCE.md      # What is compiled from upstream, and what GATOR adds or changes
+|   |-- ALTEQ/             # ALTEQ Python code, C++/C wrapper, bindings (core: native_signatures/ALTEQ)
 |   |-- CSIDH/             # CSIDH and CSI-FiSh Python wrappers, C++ bindings, and C implementation
-|   |-- LESS/              # LESS Python wrappers, C++ bindings, and reference/optimized C code
-|   |-- MEDS/              # MEDS Python wrappers, C++ bindings, and reference C code
+|   |-- LESS/              # LESS Python code, C++ wrapper, bindings (core: native_signatures/LESS)
+|   |-- MEDS/              # MEDS Python code, C++ wrapper, bindings (core: native_signatures/MEDS)
 |   `-- ZpStar/            # Small Zp* action used for default tests and examples
+|-- native_signatures/     # Upstream LESS, MEDS, CSI-FiSh (submodules), ALTEQ (downloaded); native benchmarks
+|-- deploy/                # Scripts to set up a benchmark machine and run all benchmarks
 |-- Puncturable_PRF/       # Native puncturable PRF used by the signature scheme
 |-- bench/                 # Benchmark, parameter-search, plotting, and table-formatting scripts
 |-- benchmark_data/        # Generated and checked-in benchmark CSVs, plots, and tables
@@ -58,6 +61,16 @@ elsewhere, set `OPENSSL_DIR` or `OPENSSL_ROOT_DIR`.
 The top-level CMake project builds all native extension modules into their
 package directories. The `Makefile` wraps the common targets and passes the
 selected Python executable to CMake.
+
+The cores of the LESS and MEDS actions are compiled from the upstream
+implementations in `native_signatures/` (git submodules), and the ALTEQ core from
+the ALTEQ package, which is downloaded and checked against a recorded digest (see
+`GroupActions/PROVENANCE.md`). Fetch them once after cloning:
+
+```sh
+git submodule update --init --recursive
+make fetch-alteq
+```
 
 Build only the PPRF module needed by the default Python tests:
 

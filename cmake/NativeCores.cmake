@@ -34,7 +34,8 @@ set(LESS_UPSTREAM_DIR "${NATIVE_SIGNATURES_DIR}/LESS")
 set(LESS_REF_DIR "${LESS_UPSTREAM_DIR}/Reference_Implementation")
 set(LESS_OPT_DIR "${LESS_UPSTREAM_DIR}/Optimized_Implementation")
 set(MEDS_REF_DIR "${NATIVE_SIGNATURES_DIR}/MEDS/ref")
-set(ALTEQ_REF_DIR "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/ALTEQ/implementation")
+# ALTEQ is not a submodule: `make fetch-alteq` downloads and checks it.
+set(ALTEQ_REF_DIR "${NATIVE_SIGNATURES_DIR}/ALTEQ/Reference_Implementation")
 set(GROUP_ACTIONS_DIR "${ADAPTOR_SIGNATURE_ROOT}/GroupActions")
 set(GROUP_ACTIONS_ALTEQ_DIR "${GROUP_ACTIONS_DIR}/ALTEQ")
 set(GROUP_ACTIONS_CSIDH_DIR "${GROUP_ACTIONS_DIR}/CSIDH")
@@ -53,14 +54,14 @@ set(ALTEQ_GENERATED_DIR "${CMAKE_BINARY_DIR}/generated/alteq/${ALTEQ_API}")
 set(ALTEQ_API_H "${ALTEQ_GENERATED_DIR}/api.h")
 
 # require_upstream(<name> <file>): fail early if a submodule is not checked out.
-function(require_upstream name file)
+function(require_upstream name file hint)
     if(NOT EXISTS "${file}")
-        message(FATAL_ERROR "${name} upstream sources not found (${file}). "
-            "Run: git submodule update --init --recursive")
+        message(FATAL_ERROR "${name} upstream sources not found (${file}). Run: ${hint}")
     endif()
 endfunction()
-require_upstream(LESS "${LESS_REF_DIR}/lib/codes.c")
-require_upstream(MEDS "${MEDS_REF_DIR}/matrixmod.c")
+require_upstream(LESS "${LESS_REF_DIR}/lib/codes.c" "git submodule update --init --recursive")
+require_upstream(MEDS "${MEDS_REF_DIR}/matrixmod.c" "git submodule update --init --recursive")
+require_upstream(ALTEQ "${ALTEQ_REF_DIR}/atf.c" "make fetch-alteq")
 
 find_package(OpenSSL REQUIRED)
 find_package(PkgConfig QUIET)
@@ -217,17 +218,18 @@ if(NOT TARGET pprf_core)
 endif()
 
 if(NOT TARGET alteq_core)
+    # alteq_extensions.c includes upstream atf.c and matrix.c (see that file).
     add_library(alteq_core OBJECT
-        "${ALTEQ_REF_DIR}/alteq_action_wrapper.c"
-        "${ALTEQ_REF_DIR}/atf.c"
+        "${GROUP_ACTIONS_ALTEQ_DIR}/alteq_action_wrapper.c"
+        "${GROUP_ACTIONS_ALTEQ_DIR}/alteq_extensions.c"
         "${ALTEQ_REF_DIR}/field.c"
-        "${ALTEQ_REF_DIR}/matrix.c"
     )
     add_dependencies(alteq_core generate_alteq_api)
     set_target_properties(alteq_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
     target_include_directories(alteq_core PUBLIC
         "${ALTEQ_GENERATED_DIR}"
         "${ALTEQ_REF_DIR}"
+        "${GROUP_ACTIONS_ALTEQ_DIR}"
     )
     target_compile_definitions(alteq_core PRIVATE ALTEQ_SINGLE_ACTION_LANES=${ALTEQ_SINGLE_ACTION_LANES})
     enable_native_c_optimizations(alteq_core)

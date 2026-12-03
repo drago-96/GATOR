@@ -1,5 +1,6 @@
 #include "alteq_action_wrapper.h"
 
+#include "alteq_extensions.h"
 #include "atf.h"
 #include "matrix.h"
 #include "vec_sizes.h"

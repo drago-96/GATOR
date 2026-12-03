@@ -9,8 +9,9 @@ Each native group action in GATOR has two parts:
   `element_from_16_bytes`, action, inverse action, serialization) to the protocol in
   `AdaptorSignatureC/`.
 
-The upstream implementations are git submodules in `native_signatures/`, the same
-checkouts that `native_signatures/run_native_benchmarks.py` benchmarks as
+The upstream implementations are in `native_signatures/`: git submodules, except
+ALTEQ, whose package is downloaded and checked by `make fetch-alteq`. These are
+the same sources that `native_signatures/run_native_benchmarks.py` benchmarks as
 stand-alone signature schemes. The build (`cmake/NativeCores.cmake`) compiles the
 listed upstream files directly from there. Anything GATOR adds to or changes in
 upstream code is listed below, per action.
@@ -23,9 +24,10 @@ contains two cores, so upstream symbol names are kept as they are.
 |---|---|---|---|
 | LESS | `native_signatures/LESS` | v2.0.0 (`c575939`) | none |
 | MEDS | `native_signatures/MEDS` | v1.1.0 (`cb7df5b`) | one added function (`pmod_mat_rref`), in a separate file |
+| ALTEQ | `native_signatures/ALTEQ` (downloaded) | `ALTEQ_code_2024.03.05` | three added functions, in a separate file that includes `atf.c`/`matrix.c` |
 
-Not switched yet: ALTEQ and CSIDH/CSI-FiSh are still built from the copies in
-`GroupActions/<Action>/`.
+Not switched yet: CSIDH/CSI-FiSh is still built from the copy in
+`GroupActions/CSIDH/implementation/`.
 
 ## LESS
 
@@ -66,3 +68,36 @@ Not switched yet: ALTEQ and CSIDH/CSI-FiSh are still built from the copies in
   (`util.h`), `pmod_mat_mul` and `pmod_mat_inv` (`matrixmod.h`), and `pmod_mat_rref`.
   Upstream `pi` takes non-const pointers but only reads its inputs, so the wrapper
   casts away `const` at that call.
+
+## ALTEQ
+
+- **Upstream:** ALTEQ round-1 package `ALTEQ_code_2024.03.05`
+  (<https://pqcalteq.github.io/ALTEQ_code_2024.03.05.zip>). It is not in git:
+  `make fetch-alteq` (`deploy/fetch_alteq.sh`) downloads it into
+  `native_signatures/ALTEQ` and refuses sources that do not match the recorded tree
+  digest (`deploy/common.sh`).
+- **Compiled:** `Reference_Implementation/field.c`, and `atf.c` and `matrix.c`
+  through `alteq_extensions.c` (below). `api.h` is generated from
+  `api/head_api.h`, `api/api_${ALTEQ_API}.h` and `api/tail_api.h`, as upstream's
+  Makefile does. The parameter set is CMake's `ALTEQ_API`, by default `lp1`
+  (ShortSig-I). `atf.c` and `matrix.c` are identical in the reference and the
+  optimized implementations. The optimized `field.c` is not used.
+- **Not compiled:** the signature scheme (`sign.c`, `expand.c`, `compress.c`, the
+  AES/Keccak code).
+- **Changes:** no upstream file is modified. GATOR's additions are in
+  `GroupActions/ALTEQ/alteq_extensions.{c,h}`. They need upstream's file-static
+  helpers, so `alteq_extensions.c` `#include`s the unmodified `atf.c` and
+  `matrix.c` and is compiled in their place. It adds:
+  - `invertingOnATFS`: upstream's `invertingOnATF` for any number of forms and
+    lanes, inverting the diagonal entry by entry instead of with the batched
+    `setInversionModuloP_vec_C` (fixed to `NB32_VEC_C` lanes);
+  - `actingOnATFS_n`: upstream's `actingOnATFS` for any number of forms and lanes.
+    GATOR's single action uses `ALTEQ_SINGLE_ACTION_LANES` lanes (default 1);
+  - `matrixMulColumnsRight`: applies column factors, or their inverses, to a
+    matrix with `matrix.c`'s column helpers.
+- **Wrapper:** `GroupActions/ALTEQ/ALTEQAction.{hpp,cpp}` (C++) on top of
+  `GroupActions/ALTEQ/alteq_action_wrapper.{c,h}` (C). The group is invertible
+  n x n matrices, stored as column factors, acting on alternating trilinear
+  forms. The C wrapper uses
+  `actingOnATFS_n`, `invertingOnATFS`, `columnsMatrix`, `columnsDecomposition` and
+  `matrixMulColumnsRight`.

@@ -69,7 +69,7 @@ target_include_directories(alteq_action_py PRIVATE
     "${ALTEQ_REF_DIR}"
 )
 set_target_properties(alteq_action_py PROPERTIES
-    LIBRARY_OUTPUT_DIRECTORY "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/ALTEQ/implementation"
+    LIBRARY_OUTPUT_DIRECTORY "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/ALTEQ"
 )
 
 pybind11_add_module(less_action_py

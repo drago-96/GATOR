@@ -22,7 +22,7 @@ LESS_DIR := GroupActions/LESS
 LESS_CATEGORY ?= 252
 LESS_TARGET ?= 192
 LESS_IMPLEMENTATION ?= auto
-ALTEQ_DIR := GroupActions/ALTEQ/implementation
+ALTEQ_DIR := GroupActions/ALTEQ
 ALTEQ_API ?= lp1
 # Lanes used for a single ALTEQ action (1 is fastest on the tested CPUs).
 ALTEQ_SINGLE_ACTION_LANES ?= 1
@@ -66,7 +66,7 @@ NATIVE_CMAKE_ARGS += -DOPENSSL_ROOT_DIR=$(OPENSSL_ROOT_DIR)
 endif
 
 .PHONY: test-golden golden-generate
-.PHONY: build build-pprf build-adaptor-c build-csidh build-meds build-less build-alteq build-all test test-adaptor-c test-csidh test-csifish test-meds test-less test-alteq test-interop test-all test-pprf perf perf-c perf-csidh perf-csifish perf-meds perf-less perf-alteq perf-c-meds perf-c-less perf-c-alteq clean clean-pprf clean-adaptor-c clean-csidh clean-meds clean-less clean-alteq
+.PHONY: fetch-alteq build build-pprf build-adaptor-c build-csidh build-meds build-less build-alteq build-all test test-adaptor-c test-csidh test-csifish test-meds test-less test-alteq test-interop test-all test-pprf perf perf-c perf-csidh perf-csifish perf-meds perf-less perf-alteq perf-c-meds perf-c-less perf-c-alteq clean clean-pprf clean-adaptor-c clean-csidh clean-meds clean-less clean-alteq
 
 build: build-pprf
 
@@ -98,6 +98,10 @@ build-alteq:
 	$(CMAKE) --build $(NATIVE_BUILD_DIR) --target alteq_action_py
 
 build-all: build-pprf build-adaptor-c build-csidh build-meds build-less build-alteq
+
+# The ALTEQ sources are downloaded, not a submodule (see native_signatures/README.md).
+fetch-alteq:
+	deploy/fetch_alteq.sh
 
 test: build-pprf
 	$(PYTHON) -m unittest tests.test_zpstar
@@ -188,4 +192,4 @@ clean-less:
 	rm -f $(LESS_DIR)/less_action_py*.so
 
 clean-alteq:
-	rm -f $(ALTEQ_DIR)/alteq_action_py*.so $(ALTEQ_DIR)/api.h
+	rm -f $(ALTEQ_DIR)/alteq_action_py*.so

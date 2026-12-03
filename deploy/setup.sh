@@ -33,28 +33,8 @@ PYTHON="$DEPLOY_DIR/.venv/bin/python"
 log "submodules (LESS, MEDS, CSI-FiSh)"
 git -C "$REPO_ROOT" submodule update --init native_signatures/LESS native_signatures/MEDS native_signatures/CSI-FiSh
 
-ALTEQ_DIR="$REPO_ROOT/native_signatures/ALTEQ"
-if [ ! -d "$ALTEQ_DIR/Optimized_Implementation" ]; then
-  log "downloading ALTEQ: $ALTEQ_URL"
-  tmp="$(mktemp -d)"
-  curl -fL -o "$tmp/alteq.zip" "$ALTEQ_URL"
-  zip_sha="$($SHA256 "$tmp/alteq.zip" | cut -d' ' -f1)"
-  echo "ALTEQ zip SHA-256: $zip_sha"
-  if [ "$zip_sha" != "$ALTEQ_ZIP_SHA256" ]; then
-    log "WARNING: ALTEQ zip differs from the recorded SHA-256 $ALTEQ_ZIP_SHA256"
-  fi
-  unzip -q "$tmp/alteq.zip" -d "$tmp/unpacked"
-  src="$(dirname "$(find "$tmp/unpacked" -type d -name Optimized_Implementation ! -path '*__MACOSX*' | head -1)")"
-  mkdir -p "$ALTEQ_DIR"
-  cp -R "$src"/. "$ALTEQ_DIR"/
-  rm -rf "$ALTEQ_DIR/__MACOSX" "$tmp"
-fi
-digest="$(alteq_tree_digest)"
-if [ "$digest" = "$ALTEQ_TREE_DIGEST" ]; then
-  log "ALTEQ sources match the recorded digest"
-else
-  log "WARNING: ALTEQ tree digest $digest differs from the recorded $ALTEQ_TREE_DIGEST"
-fi
+log "ALTEQ package"
+"$DEPLOY_DIR/fetch_alteq.sh"
 
 log "building all native modules"
 make -C "$REPO_ROOT" PYTHON="$PYTHON" build-all
