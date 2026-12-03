@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quick end-to-end check of everything before the long benchmark runs:
-# environment, build of all native modules, unit and interop tests, and the
+# environment, build of all native modules, golden digests, unit and interop tests, and the
 # two benchmark scripts in --quick mode (so the real pipelines are exercised),
 # followed by a check that all expected outputs exist.
 #
@@ -68,6 +68,9 @@ outputs_check() {
 
 run_step "environment" "$OUT/logs/environment.log" env_check || FAILED=1
 run_step "build all native modules" "$OUT/logs/build.log" make -C "$REPO_ROOT" PYTHON="$PYTHON" build-all || FAILED=1
+# Same digests on every platform (reference generated on ARM, so this also checks
+# e.g. the x86 assembly paths of CSIDH and the AVX2 code of LESS).
+run_step "golden digests (make test-golden)" "$OUT/logs/test_golden.log" make -C "$REPO_ROOT" PYTHON="$PYTHON" test-golden || FAILED=1
 if [ $UNIT_TESTS -eq 1 ]; then
   run_step "unit tests (make test-all)" "$OUT/logs/test_all.log" make -C "$REPO_ROOT" PYTHON="$PYTHON" test-all || FAILED=1
   run_step "Python/C interop tests" "$OUT/logs/test_interop.log" make -C "$REPO_ROOT" PYTHON="$PYTHON" test-interop || FAILED=1

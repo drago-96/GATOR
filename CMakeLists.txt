@@ -87,36 +87,3 @@ target_compile_definitions(less_action_py PRIVATE ${LESS_COMPILE_DEFINITIONS})
 set_target_properties(less_action_py PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/LESS/implementation"
 )
-
-# Golden regression test for the native group actions (make test-golden); see
-# tests/golden/golden_actions.cpp. Not built by default.
-add_executable(golden_actions EXCLUDE_FROM_ALL
-    tests/golden/golden_actions.cpp
-    ${GROUP_ACTIONS_CSIDH_DIR}/CSIDHAction.cpp
-    ${GROUP_ACTIONS_CSIDH_DIR}/CSIFiShAction.cpp
-    ${GROUP_ACTIONS_ALTEQ_DIR}/ALTEQAction.cpp
-    ${GROUP_ACTIONS_MEDS_DIR}/MEDSAction.cpp
-    ${GROUP_ACTIONS_LESS_DIR}/LESSAction.cpp
-    $<TARGET_OBJECTS:alteq_core>
-    $<TARGET_OBJECTS:csidh_core>
-    $<TARGET_OBJECTS:meds_core>
-    $<TARGET_OBJECTS:less_core>
-)
-add_dependencies(golden_actions generate_meds_params generate_alteq_api)
-target_include_directories(golden_actions PRIVATE
-    ${GROUP_ACTIONS_DIR}
-    ${GROUP_ACTIONS_ALTEQ_DIR}
-    ${GROUP_ACTIONS_CSIDH_DIR}
-    ${GROUP_ACTIONS_LESS_DIR}
-    ${GROUP_ACTIONS_MEDS_DIR}
-    ${CSIDH_REF_DIR}
-    ${CSIDH_REF_DIR}/p${CSIDH_BITS}
-    ${ALTEQ_GENERATED_DIR}
-    ${ALTEQ_REF_DIR}
-    ${MEDS_GENERATED_DIR}
-    ${MEDS_REF_DIR}
-    ${LESS_INCLUDE_DIRS}
-    ${GMP_INCLUDE_DIR}
-)
-target_compile_definitions(golden_actions PRIVATE ${MEDS_PARAM} ${LESS_COMPILE_DEFINITIONS})
-target_link_libraries(golden_actions PRIVATE OpenSSL::Crypto ${GMP_LIBRARY})

@@ -65,7 +65,7 @@ ifneq ($(OPENSSL_ROOT_DIR),)
 NATIVE_CMAKE_ARGS += -DOPENSSL_ROOT_DIR=$(OPENSSL_ROOT_DIR)
 endif
 
-.PHONY: build-golden test-golden golden-generate
+.PHONY: test-golden golden-generate
 .PHONY: build build-pprf build-adaptor-c build-csidh build-meds build-less build-alteq build-all test test-adaptor-c test-csidh test-csifish test-meds test-less test-alteq test-interop test-all test-pprf perf perf-c perf-csidh perf-csifish perf-meds perf-less perf-alteq perf-c-meds perf-c-less perf-c-alteq clean clean-pprf clean-adaptor-c clean-csidh clean-meds clean-less clean-alteq
 
 build: build-pprf
@@ -126,17 +126,14 @@ test-all: test test-csidh test-csifish test-meds test-less test-alteq test-adapt
 test-pprf: build-pprf
 	cd Puncturable_PRF && $(PYTHON) -c "import pprf_native as p; seed = p.generate_seed(); assert p.eval_full(seed, 4, 0)"
 
-# Golden regression test of the native group actions (tests/golden/).
-build-golden:
-	$(CMAKE) $(NATIVE_CMAKE_ARGS)
-	$(CMAKE) --build $(NATIVE_BUILD_DIR) --target golden_actions
-
-test-golden: build-golden
-	$(NATIVE_BUILD_DIR)/golden_actions check tests/golden/golden_actions.txt
+# Golden regression test of the native group actions (tests/golden/), run on
+# the per-action modules of the native protocol.
+test-golden: build-adaptor-c
+	$(PYTHON) -m tests.golden.golden_actions check tests/golden/golden_actions.txt
 
 # Only to (re)create the reference file, e.g. after an intended behaviour change.
-golden-generate: build-golden
-	$(NATIVE_BUILD_DIR)/golden_actions generate tests/golden/golden_actions.txt
+golden-generate: build-adaptor-c
+	$(PYTHON) -m tests.golden.golden_actions generate tests/golden/golden_actions.txt
 
 test-adaptor-c: build-adaptor-c
 	$(PYTHON) -m unittest tests.test_adaptor_c
