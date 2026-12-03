@@ -10,6 +10,7 @@ set(LESS_CATEGORY 252 CACHE STRING "LESS reference CATEGORY parameter. Category 
 set(LESS_TARGET 192 CACHE STRING "LESS reference TARGET parameter within the selected CATEGORY.")
 set(LESS_IMPLEMENTATION AUTO CACHE STRING "LESS backend: AUTO, REFERENCE, NEON, or AVX2")
 set(ALTEQ_API lp1 CACHE STRING "ALTEQ reference parameter set: fe1, fe3, fe5, lp1, lp3, or lp5")
+set(ALTEQ_SINGLE_ACTION_LANES 1 CACHE STRING "Lanes used for a single ALTEQ action (1 avoids redundant work)")
 set_property(CACHE LESS_CATEGORY PROPERTY STRINGS 252 400 548)
 set_property(CACHE LESS_IMPLEMENTATION PROPERTY STRINGS AUTO REFERENCE NEON AVX2)
 set_property(CACHE ALTEQ_API PROPERTY STRINGS fe1 fe3 fe5 lp1 lp3 lp5)
@@ -210,6 +211,7 @@ if(NOT TARGET alteq_core)
         "${ALTEQ_GENERATED_DIR}"
         "${ALTEQ_REF_DIR}"
     )
+    target_compile_definitions(alteq_core PRIVATE ALTEQ_SINGLE_ACTION_LANES=${ALTEQ_SINGLE_ACTION_LANES})
     enable_native_c_optimizations(alteq_core)
 endif()
 

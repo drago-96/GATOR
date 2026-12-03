@@ -232,3 +232,22 @@ actingOnATFS(uint32_t *atf_out, const uint32_t *atf_in, const uint32_t *columns)
   _mm_free(atfs);
   _mm_free(buf);
 }
+
+/* Same as actingOnATFS, but with an explicit number of lanes (vec_size) and of
+ * output forms (nb_atf <= vec_size). Used by GATOR's single action, which only
+ * needs one lane, to avoid acting on NB32_VEC_ROUND redundant copies. */
+void
+actingOnATFS_n(uint32_t *atf_out, const uint32_t *atf_in, const uint32_t *columns, int nb_atf, int vec_size)
+{
+  int j;
+  uint32_t* atfs = (uint32_t*)_mm_malloc(sizeof(uint32_t) * N*N*N*vec_size, 64);
+  uint64_t* buf = (uint64_t*)_mm_malloc(sizeof(uint64_t) * N*N*vec_size, 64);
+
+  decompressATFS_32_to_32_vecpacks(atfs, atf_in, vec_size);
+  for(j=0;j<N;j++)
+    actingOnATFwColumn_vec32(atfs, columns+j*N*vec_size, j, vec_size, buf);
+  compressATFS_32_to_32_vec(atf_out, atfs, nb_atf, vec_size);
+
+  _mm_free(atfs);
+  _mm_free(buf);
+}

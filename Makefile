@@ -24,6 +24,8 @@ LESS_TARGET ?= 192
 LESS_IMPLEMENTATION ?= auto
 ALTEQ_DIR := GroupActions/ALTEQ/implementation
 ALTEQ_API ?= lp1
+# Lanes used for a single ALTEQ action (1 is fastest on the tested CPUs).
+ALTEQ_SINGLE_ACTION_LANES ?= 1
 
 # Try to find OpenSSL - works on macOS with Homebrew, Linux with system package, or OpenSSL_DIR env var
 OPENSSL_ROOT_DIR ?= $(shell \
@@ -47,6 +49,7 @@ NATIVE_CMAKE_ARGS := -S . -B $(NATIVE_BUILD_DIR) \
 	-DLESS_TARGET=$(LESS_TARGET) \
 	-DLESS_IMPLEMENTATION=$(LESS_IMPLEMENTATION) \
 	-DALTEQ_API=$(ALTEQ_API) \
+	-DALTEQ_SINGLE_ACTION_LANES=$(ALTEQ_SINGLE_ACTION_LANES) \
 	-DCMAKE_BUILD_TYPE=$(NATIVE_BUILD_TYPE)
 
 

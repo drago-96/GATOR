@@ -31,16 +31,25 @@ void alteq_identity_columns(uint32_t *out)
       out[j * N + i] = (i == j);
 }
 
+/* Number of lanes used for a single action. The ALTEQ routines act on
+ * vec_size interleaved forms at once (one per SIMD lane); a single action only
+ * uses lane 0, so every extra lane is redundant work. Previously the forward
+ * action used NB32_VEC_ROUND lanes (16 for lp1) and the inverse VEC32_SIZE (8).
+ * The best value depends on the CPU and can be set at build time. */
+#ifndef ALTEQ_SINGLE_ACTION_LANES
+#define ALTEQ_SINGLE_ACTION_LANES 1
+#endif
+
 void alteq_act_single(uint32_t *out, const uint32_t *columns, const uint32_t *atf)
 {
-  uint32_t *vec_atf = (uint32_t *)_mm_malloc(sizeof(uint32_t) * LEN * NB32_VEC_ROUND, 64);
-  uint32_t *vec_cols = (uint32_t *)_mm_malloc(sizeof(uint32_t) * N * N * NB32_VEC_ROUND, 64);
+  const int lanes = ALTEQ_SINGLE_ACTION_LANES;
+  uint32_t *vec_atf = (uint32_t *)_mm_malloc(sizeof(uint32_t) * LEN * lanes, 64);
+  uint32_t *vec_cols = (uint32_t *)_mm_malloc(sizeof(uint32_t) * N * N * lanes, 64);
 
-  vectorize(vec_atf, atf, LEN, NB32_VEC_ROUND);
-  vectorize(vec_cols, columns, N * N, NB32_VEC_ROUND);
+  vectorize(vec_atf, atf, LEN, lanes);
+  vectorize(vec_cols, columns, N * N, lanes);
 
-  actingOnATFS(vec_atf, vec_atf, vec_cols);
-  memcpy(out, vec_atf, sizeof(uint32_t) * LEN);
+  actingOnATFS_n(out, vec_atf, vec_cols, 1, lanes);
 
   _mm_free(vec_atf);
   _mm_free(vec_cols);
@@ -48,13 +57,14 @@ void alteq_act_single(uint32_t *out, const uint32_t *columns, const uint32_t *at
 
 void alteq_act_inv_single(uint32_t *out, const uint32_t *columns, const uint32_t *atf)
 {
-  uint32_t *vec_atf = (uint32_t *)_mm_malloc(sizeof(uint32_t) * LEN * VEC32_SIZE, 64);
-  uint32_t *vec_cols = (uint32_t *)_mm_malloc(sizeof(uint32_t) * N * N * VEC32_SIZE, 64);
+  const int lanes = ALTEQ_SINGLE_ACTION_LANES;
+  uint32_t *vec_atf = (uint32_t *)_mm_malloc(sizeof(uint32_t) * LEN * lanes, 64);
+  uint32_t *vec_cols = (uint32_t *)_mm_malloc(sizeof(uint32_t) * N * N * lanes, 64);
 
-  vectorize(vec_atf, atf, LEN, VEC32_SIZE);
-  vectorize(vec_cols, columns, N * N, VEC32_SIZE);
+  vectorize(vec_atf, atf, LEN, lanes);
+  vectorize(vec_cols, columns, N * N, lanes);
 
-  invertingOnATFS(out, vec_atf, vec_cols, 1, VEC32_SIZE);
+  invertingOnATFS(out, vec_atf, vec_cols, 1, lanes);
 
   _mm_free(vec_atf);
   _mm_free(vec_cols);
