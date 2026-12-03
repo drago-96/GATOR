@@ -148,7 +148,7 @@ def run_standard_benchmarks(
                 f"[{action_name}] s={s} done: "
                 f"pSign={row['presign_time_mean_seconds']:.3f}s, "
                 f"sign={row['sign_time_mean_seconds']:.3f}s, "
-                f"pSig={row['presignature_size_bytes'] / 1024:.1f} kB"
+                f"pSig={row['presignature_size_bytes'] / 1024:.1f} KiB"
             )
             rows.append(row)
     return rows

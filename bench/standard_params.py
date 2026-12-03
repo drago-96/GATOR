@@ -111,7 +111,7 @@ def print_standard_table(out_dir: Path, impl: str) -> None:
                 candidate = choices[s]
                 candidate_text = (
                     f"N={candidate['n']:<5} R={candidate['r']:<3}  "
-                    f"{candidate['size_kb']:7.2f} kB  {candidate['time_s']:7.3f} s"
+                    f"{candidate['size_kb']:7.2f} KiB  {candidate['time_s']:7.3f} s"
                 )
             else:
                 candidate_text = "manual extension"

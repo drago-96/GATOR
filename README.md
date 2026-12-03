@@ -169,9 +169,9 @@ python3 benchmark.py --help
 
 ### Parameter Sweeps and Standard Parameters
 
-The standard parameters in `standard_params.json` were selected from presignature
+The standard parameters in `standard_params.json` were selected from pre-signature
 sweeps with the `balanced-log` heuristic. For each action and each `s`, the
-heuristic normalizes `log(presignature size)` and `log(pSign time)` to `[0, 1]`
+heuristic normalizes `log(pre-signature size)` and `log(pSign time)` to `[0, 1]`
 and minimizes their sum. This balances size and pSign runtime rather than
 optimizing only one metric.
 
@@ -270,7 +270,7 @@ This writes files such as:
 - `benchmark_data/meds_standard_table.csv`
 - `benchmark_data/meds_standard_table.tex`
 
-The table CSVs report sizes in kB and times in ms. The `.tex` files are
+The table CSVs report sizes in KiB and times in ms. The `.tex` files are
 `pgfplotstable` snippets and expect LaTeX packages such as `booktabs` and
 `pgfplotstable`.
 

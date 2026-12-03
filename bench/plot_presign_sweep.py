@@ -21,6 +21,8 @@ os.environ.setdefault("XDG_CACHE_HOME", tempfile.gettempdir())
 import matplotlib
 
 matplotlib.use("Agg")
+matplotlib.rcParams["pdf.fonttype"] = 42
+matplotlib.rcParams["ps.fonttype"] = 42
 import matplotlib.pyplot as plt
 
 
@@ -196,7 +198,7 @@ def plot_points(
                 alpha=0.62 if is_background else 0.78,
                 edgecolors="black",
                 linewidths=0.4 if is_background else 0.5,
-                label=action,
+                label={"CSIFISH": "CSI-FiSh"}.get(action, action),
                 zorder=1 if is_background else 3,
             )
     else:
@@ -243,10 +245,10 @@ def plot_points(
 
     impls = sorted({point["impl"] for point in points if point["impl"]})
     impl_text = f" ({', '.join(impls)})" if impls else ""
-    suffix = "Pareto front" if pareto_only else "presignature tradeoff"
+    suffix = "Pareto front" if pareto_only else "pre-signature tradeoff"
     ax.set_title(title or f"{suffix}{impl_text}")
-    ax.set_xlabel("Presignature size (kB)")
-    ax.set_ylabel("pSign mean time (ms)")
+    ax.set_xlabel("Pre-signature size (KiB)")
+    ax.set_ylabel("Pre-signing mean time (ms)")
     ax.grid(True, which="both", linestyle=":", linewidth=0.6, alpha=0.55)
 
     legend_values = sorted(set(pk_sizes))
@@ -256,7 +258,7 @@ def plot_points(
         ax.scatter([], [], s=bubble_sizes([value], pk_area_per_kb, pk_min_area)[0], color="white", edgecolors="black")
         for value in legend_values
     ]
-    size_labels = [f"{value / 1024:.1f} kB" for value in legend_values]
+    size_labels = [f"{value / 1024:.1f} KiB" for value in legend_values]
 
     if color_by_action:
         action_legend = ax.legend(title="Action", loc="best", frameon=True)
@@ -343,7 +345,7 @@ def main(argv: list[str] | None = None) -> None:
         "--pk-area-per-kb",
         type=float,
         default=1.2,
-        help="Marker area added per public-key kB.",
+        help="Marker area added per public-key KiB.",
     )
     parser.add_argument(
         "--pk-min-area",
@@ -393,7 +395,7 @@ def main(argv: list[str] | None = None) -> None:
         plot_points(
             points=points,
             out=out,
-            title=args.title or "All actions presignature tradeoff",
+            title=args.title or "All actions pre-signature tradeoff",
             log_x=args.log_x,
             log_y=args.log_y,
             label_points=args.label_points,

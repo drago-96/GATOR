@@ -244,7 +244,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def format_bytes_kb(size_bytes: float) -> str:
-    return f"{size_bytes / 1024:.1f} kB"
+    return f"{size_bytes / 1024:.1f} KiB"
 
 
 def format_latex_time(seconds: float) -> str:
