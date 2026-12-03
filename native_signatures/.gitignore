@@ -1,0 +1,5 @@
+build/
+__pycache__/
+# ALTEQ submission package: unpacked locally, not committed (see README)
+ALTEQ/
+results/*.tmp
