@@ -37,8 +37,9 @@ ALTEQ package:
 ## Recipes
 
 `python3 native_signatures/run_native_benchmarks.py --list` shows all recipes. Source lists and
-flags mirror the upstream build files; reference builds also use `-march=native`, like GATOR's
-native modules. Each scheme's RNG is seeded by a small header in `init/`.
+flags mirror the upstream release/speed builds, including their link-time optimization (`-flto`,
+and `-fwhole-program` for ALTEQ with GCC). Reference builds also use `-O3 -march=native`, like
+GATOR's native modules. Each scheme's RNG is seeded by a small header in `init/`.
 
 | Recipe | Parameter set | Architecture |
 |---|---|---|

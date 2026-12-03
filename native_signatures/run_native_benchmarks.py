@@ -6,8 +6,9 @@ are appended to a CSV file together with machine, compiler, and source-commit
 information, so that the native schemes can be compared with GATOR on the
 same hardware.
 
-The source lists and flags mirror the upstream build files (LESS: CMakeLists,
-MEDS: ref/Makefile, ALTEQ: Makefile). Reference builds additionally use
+The source lists and flags mirror the upstream release/speed builds (LESS:
+CMakeLists, MEDS: ref/Makefile, ALTEQ: Makefile speed target, including -flto
+and, with GCC, -fwhole-program). Reference builds additionally use -O3
 -march=native, as the GATOR native modules do. Recipes restricted to one
 architecture (AVX2: x86-64, NEON: arm64) are skipped elsewhere.
 
@@ -66,6 +67,7 @@ class Recipe:
     include_dirs: list[str] = field(default_factory=list)  # relative to root
     defines: list[str] = field(default_factory=list)
     cflags: list[str] = field(default_factory=list)
+    gcc_only_cflags: list[str] = field(default_factory=list)  # e.g. -fwhole-program (unknown to clang)
     libs: list[str] = field(default_factory=list)
     arch: tuple[str, ...] = ()  # empty: any architecture
     init_header: str | None = None  # relative to native_signatures/
@@ -91,7 +93,7 @@ RECIPES: dict[str, Recipe] = {
         sources=LESS_SOURCES,
         include_dirs=["include"],
         defines=LESS_252_192,
-        cflags=["-O3", "-march=native", "-mtune=native", "-ftree-vectorize", "-funroll-loops"],
+        cflags=["-O3", "-march=native", "-mtune=native", "-ftree-vectorize", "-funroll-loops", "-flto"],
         init_header="init/less_csprng.h",
     ),
     "LESS-252-192-avx2": Recipe(
@@ -99,7 +101,7 @@ RECIPES: dict[str, Recipe] = {
         sources=LESS_SOURCES + ["lib/transpose_avx2.c", "lib/KeccakP-1600-AVX2.s"],
         include_dirs=["include"],
         defines=["-DUSE_AVX2"] + LESS_252_192,
-        cflags=["-O3", "-mavx2", "-mavx", "-mbmi2", "-mbmi", "-ftree-vectorize", "-funroll-loops"],
+        cflags=["-O3", "-mavx2", "-mavx", "-mbmi2", "-mbmi", "-ftree-vectorize", "-funroll-loops", "-flto"],
         arch=X86,
         init_header="init/less_csprng.h",
     ),
@@ -132,7 +134,8 @@ RECIPES: dict[str, Recipe] = {
         root="ALTEQ/Optimized_Implementation",
         sources=ALTEQ_CORE + ["aes/aes256ctr.c", "aes/aes256.c", "keccak/KeccakSponge.c", "keccak/KeccakP-1600-AVX2.s"],
         include_dirs=[".", "aes", "keccak"],
-        cflags=["-O3", "-mavx2", "-mssse3", "-maes", "-funroll-loops", "-Wno-unused-function"],
+        cflags=["-O3", "-mavx2", "-mssse3", "-maes", "-flto", "-funroll-loops", "-Wno-unused-function"],
+        gcc_only_cflags=["-fwhole-program"],
         libs=["-lcrypto"],
         arch=X86,
         init_header="init/nist_drbg.h",
@@ -145,7 +148,8 @@ RECIPES: dict[str, Recipe] = {
         sources=ALTEQ_CORE + ["aes/aes256.c", "keccak/Keccak-readable-and-compact.c"],
         include_dirs=[".", "aes", "keccak"],
         defines=["-DVEC_MODE"],
-        cflags=["-O3", "-march=native", "-funroll-loops", "-Wno-unused-function"],
+        cflags=["-O3", "-march=native", "-flto", "-funroll-loops", "-Wno-unused-function"],
+        gcc_only_cflags=["-fwhole-program"],
         libs=["-lcrypto"],
         init_header="init/nist_drbg.h",
         smlen_type="uint64_t",
@@ -193,7 +197,7 @@ def source_commit(root: Path) -> str:
         return "not-a-git-checkout"
 
 
-def build(name: str, recipe: Recipe, cc: str, build_root: Path) -> tuple[Path, list[str]]:
+def build(name: str, recipe: Recipe, cc: str, build_root: Path, is_clang: bool) -> tuple[Path, list[str]]:
     root = HERE / recipe.root
     if not root.is_dir():
         raise FileNotFoundError(f"{root} not found; see native_signatures/README.md")
@@ -212,10 +216,11 @@ def build(name: str, recipe: Recipe, cc: str, build_root: Path) -> tuple[Path, l
         defines.append(f"-DHARNESS_SMLEN_T={recipe.smlen_type}")
     includes = [f"-I{out_dir}"] + [f"-I{root / d}" for d in recipe.include_dirs]
     extra = openssl_flags() if recipe.openssl else []
+    cflags = list(recipe.cflags) + ([] if is_clang else list(recipe.gcc_only_cflags))
     binary = out_dir / "bench"
-    cmd = [cc, *recipe.cflags, *defines, *includes, *extra, str(HARNESS), *sources, "-o", str(binary), *recipe.libs]
+    cmd = [cc, *cflags, *defines, *includes, *extra, str(HARNESS), *sources, "-o", str(binary), *recipe.libs]
     subprocess.run(cmd, check=True)
-    return binary, recipe.cflags + recipe.defines
+    return binary, cflags + recipe.defines
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -237,7 +242,9 @@ def main(argv: list[str] | None = None) -> None:
     names = list(RECIPES) if args.schemes == "all" else args.schemes.split(",")
     out = args.out or HERE / "results" / f"{socket.gethostname()}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
-    compiler = run([args.cc, "--version"]).splitlines()[0]
+    compiler_version = run([args.cc, "--version"])
+    compiler = compiler_version.splitlines()[0]
+    is_clang = "clang" in compiler_version.lower()
     new_file = not out.exists()
 
     with out.open("a", newline="") as handle:
@@ -249,7 +256,7 @@ def main(argv: list[str] | None = None) -> None:
             if recipe.arch and machine() not in recipe.arch:
                 print(f"{name}: skipped (needs {'/'.join(recipe.arch)}, this is {machine()})")
                 continue
-            binary, flags = build(name, recipe, args.cc, args.build_dir)
+            binary, flags = build(name, recipe, args.cc, args.build_dir, is_clang)
             cmd = [str(binary), str(args.iterations), str(args.mlen)]
             if args.pin_cpu is not None and shutil.which("taskset"):
                 cmd = ["taskset", "-c", str(args.pin_cpu), *cmd]
