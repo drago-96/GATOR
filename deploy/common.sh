@@ -23,6 +23,7 @@ export MPLCONFIGDIR="${MPLCONFIGDIR:-${TMPDIR:-/tmp}/gator-mplconfig}"
 PIN_CPU="${PIN_CPU:-1}"
 
 ALTEQ_URL="https://pqcalteq.github.io/ALTEQ_code_2024.03.05.zip"
+ALTEQ_ZIP_SHA256="92c935b1f6e1e062748eb25606a360b600acafe09476a32d8123b4c4c2d3007c"
 # Digest of the unpacked ALTEQ tree (see alteq_tree_digest below).
 ALTEQ_TREE_DIGEST="a8349eae1760a23dba0facf5aac895e62a059bf334a19c3781d05a20e05ca05e"
 

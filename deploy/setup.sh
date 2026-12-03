@@ -38,7 +38,11 @@ if [ ! -d "$ALTEQ_DIR/Optimized_Implementation" ]; then
   log "downloading ALTEQ: $ALTEQ_URL"
   tmp="$(mktemp -d)"
   curl -fL -o "$tmp/alteq.zip" "$ALTEQ_URL"
-  echo "ALTEQ zip SHA-256: $($SHA256 "$tmp/alteq.zip" | cut -d' ' -f1)"
+  zip_sha="$($SHA256 "$tmp/alteq.zip" | cut -d' ' -f1)"
+  echo "ALTEQ zip SHA-256: $zip_sha"
+  if [ "$zip_sha" != "$ALTEQ_ZIP_SHA256" ]; then
+    log "WARNING: ALTEQ zip differs from the recorded SHA-256 $ALTEQ_ZIP_SHA256"
+  fi
   unzip -q "$tmp/alteq.zip" -d "$tmp/unpacked"
   src="$(dirname "$(find "$tmp/unpacked" -type d -name Optimized_Implementation ! -path '*__MACOSX*' | head -1)")"
   mkdir -p "$ALTEQ_DIR"

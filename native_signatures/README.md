@@ -29,7 +29,7 @@ curl -LO https://pqcalteq.github.io/ALTEQ_code_2024.03.05.zip
 
 ALTEQ package:
 - URL: https://pqcalteq.github.io/ALTEQ_code_2024.03.05.zip
-- SHA-256 of the zip: _to be filled in_ (`shasum -a 256 ALTEQ_code_2024.03.05.zip`)
+- SHA-256 of the zip: `92c935b1f6e1e062748eb25606a360b600acafe09476a32d8123b4c4c2d3007c`
 - Digest of the unpacked tree (excluding `.DS_Store`):
   `a8349eae1760a23dba0facf5aac895e62a059bf334a19c3781d05a20e05ca05e`, computed with
   `cd ALTEQ && find . -type f ! -name .DS_Store | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256`
