@@ -1,12 +1,47 @@
 #include "AdaptorSignatureC/Buyer.hpp"
 #include "Timing.hpp"
 
+#include <openssl/rand.h>
+
 #include <algorithm>
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <limits>
 #include <optional>
 #include <random>
 #include <stdexcept>
 
 namespace adaptor_signature_c {
+
+namespace {
+
+// Uniform random bit generator on top of OpenSSL's CSPRNG (RAND_bytes), with a small
+// buffer so that shuffling n indices does not call RAND_bytes n times. Used for the
+// cheating round j* and for the order in which the cut indices i* are tried.
+class SecureRandomBits {
+public:
+    using result_type = std::uint64_t;
+    static constexpr result_type min() { return 0; }
+    static constexpr result_type max() { return std::numeric_limits<result_type>::max(); }
+
+    result_type operator()() {
+        if (next_ == buffer_.size()) {
+            if (RAND_bytes(reinterpret_cast<unsigned char*>(buffer_.data()),
+                           static_cast<int>(sizeof(buffer_))) != 1) {
+                throw std::runtime_error("RAND_bytes failed");
+            }
+            next_ = 0;
+        }
+        return buffer_[next_++];
+    }
+
+private:
+    std::array<result_type, 32> buffer_{};
+    std::size_t next_ = buffer_.size();
+};
+
+}  // namespace
 
 using detail::Clock;
 using detail::elapsed_seconds;
@@ -118,8 +153,7 @@ Presignature<ActionT> Buyer<ActionT>::presign(
     std::vector<RowSignature<ActionT>> sigma(static_cast<std::size_t>(this->parameters_.R));
     std::vector<std::optional<PuncturablePRF>> prfs(static_cast<std::size_t>(this->parameters_.R));
 
-    std::random_device rd;
-    std::mt19937_64 rng(rd());
+    SecureRandomBits rng;
     std::uniform_int_distribution<std::uint64_t> round_dist(0, this->parameters_.R - 1);
     const std::uint64_t j_star = round_dist(rng);
     profile.j_star = j_star;

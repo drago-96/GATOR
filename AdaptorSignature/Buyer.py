@@ -1,4 +1,4 @@
-import random
+import secrets
 import time
 from dataclasses import dataclass
 
@@ -131,7 +131,7 @@ class Buyer(Signer):
         commitment_row_hashes = [None] * R
         sigma = [Signature] * R
         seeds = [0] * R 
-        j_star = random.randint(0, R-1)
+        j_star = secrets.randbelow(R)
 
         for k in range(R):
             
@@ -182,7 +182,7 @@ class Buyer(Signer):
 
             candidate_indices = list(range(n))
             shuffle_start = time.perf_counter()
-            random.shuffle(candidate_indices)
+            secrets.SystemRandom().shuffle(candidate_indices)
             if presign_profile is not None:
                 presign_profile.shuffle_seconds += time.perf_counter() - shuffle_start
 
