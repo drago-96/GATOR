@@ -22,7 +22,7 @@ if [ $APT -eq 1 ] && command -v apt-get >/dev/null 2>&1; then
   log "installing system packages"
   sudo apt-get update
   sudo apt-get install -y build-essential cmake git python3 python3-venv python3-dev \
-    libssl-dev libgmp-dev curl unzip util-linux
+    libssl-dev libgmp-dev curl unzip util-linux xsltproc
 fi
 
 log "python venv: $DEPLOY_DIR/.venv"
@@ -30,8 +30,8 @@ log "python venv: $DEPLOY_DIR/.venv"
 "$DEPLOY_DIR/.venv/bin/pip" install --upgrade pip pybind11 matplotlib
 PYTHON="$DEPLOY_DIR/.venv/bin/python"
 
-log "submodules (LESS, MEDS)"
-git -C "$REPO_ROOT" submodule update --init native_signatures/LESS native_signatures/MEDS
+log "submodules (LESS, MEDS, CSI-FiSh)"
+git -C "$REPO_ROOT" submodule update --init native_signatures/LESS native_signatures/MEDS native_signatures/CSI-FiSh
 
 ALTEQ_DIR="$REPO_ROOT/native_signatures/ALTEQ"
 if [ ! -d "$ALTEQ_DIR/Optimized_Implementation" ]; then

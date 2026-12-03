@@ -48,10 +48,11 @@ env_check() {
 outputs_check() {
   local ok=1 a rows recipe
   rows=$(( $(wc -l <"$OUT/native/native_results.csv" 2>/dev/null || echo 1) - 1 ))
-  echo "native result rows: $rows"
-  [ "$rows" -ge 4 ] || { echo "expected at least 4 native results"; ok=0; }
+  expected=$("$PYTHON" "$REPO_ROOT/native_signatures/run_native_benchmarks.py" --count-runnable)
+  echo "native result rows: $rows (expected $expected recipes for this CPU)"
+  [ "$rows" -ge "$expected" ] || { echo "missing native results"; ok=0; }
   if [ $IS_X86 -eq 1 ]; then
-    for recipe in LESS-252-192-avx2 ALTEQ-Balanced-I-avx2; do
+    for recipe in LESS-252-192-avx2 ALTEQ-Balanced-I-avx2 CSI-FiSh-d1-t56-k16 CSI-FiSh-d6-t16-k16; do
       grep -q ",$recipe," "$OUT/native/native_results.csv" || { echo "missing native result: $recipe"; ok=0; }
     done
   fi

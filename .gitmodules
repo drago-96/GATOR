@@ -4,3 +4,6 @@
 [submodule "native_signatures/MEDS"]
 	path = native_signatures/MEDS
 	url = https://github.com/MEDSpqc/meds
+[submodule "native_signatures/CSI-FiSh"]
+	path = native_signatures/CSI-FiSh
+	url = https://github.com/KULeuven-COSIC/CSI-FiSh
