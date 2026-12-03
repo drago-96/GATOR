@@ -1,4 +1,4 @@
-"""Build and benchmark the native LESS, MEDS, and ALTEQ signature schemes.
+"""Build and benchmark the native LESS, MEDS, ALTEQ, and CSI-FiSh signature schemes.
 
 Each scheme is compiled together with ``bench_nist_sign.c`` (a common timing
 harness against the NIST signature API) and run on the current machine. Results
@@ -12,8 +12,8 @@ and, with GCC, -fwhole-program). Reference builds additionally use -O3
 -march=native, as the GATOR native modules do. Recipes restricted to one
 architecture (AVX2: x86-64, NEON: arm64) are skipped elsewhere.
 
-The sources live in this directory (LESS and MEDS as git submodules, ALTEQ as
-an unpacked submission package); see README.md.
+The sources live in this directory (LESS, MEDS, and CSI-FiSh as git submodules,
+ALTEQ as an unpacked submission package); see README.md.
 
 Example:
     python3 native_signatures/run_native_benchmarks.py --iterations 100
@@ -136,7 +136,9 @@ def csifish_recipe(depth: int, rounds: int, hashes_log2: int) -> Recipe:
         include_dirs=[".", "p512", "XKCP/bin/generic64"],
         lib_dirs=["XKCP/bin/generic64"],
         cflags=["-std=c11", "-march=native", "-O3"],
-        darwin_defines=["-D_POSIX_C_SOURCE=200809L"],  # avoid macOS's `uint` typedef
+        # -std=c11 hides POSIX: the harness needs clock_gettime (glibc), and on macOS
+        # this also drops the `uint` typedef of <sys/types.h>, which clashes with upstream's.
+        defines=["-D_POSIX_C_SOURCE=200809L"],
         libs=["-lm", "-lgmp", "-lcrypto", "-lkeccak"],
         openssl=True,
         gmp=True,
