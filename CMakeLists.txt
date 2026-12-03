@@ -52,7 +52,7 @@ target_include_directories(meds_action_py PRIVATE
 )
 target_compile_definitions(meds_action_py PRIVATE "${MEDS_PARAM}")
 set_target_properties(meds_action_py PROPERTIES
-    LIBRARY_OUTPUT_DIRECTORY "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/MEDS/ref"
+    LIBRARY_OUTPUT_DIRECTORY "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/MEDS"
 )
 
 pybind11_add_module(alteq_action_py

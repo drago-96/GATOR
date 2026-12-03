@@ -22,8 +22,9 @@ contains two cores, so upstream symbol names are kept as they are.
 | Action | Upstream (submodule) | Version | Changes to upstream code |
 |---|---|---|---|
 | LESS | `native_signatures/LESS` | v2.0.0 (`c575939`) | none |
+| MEDS | `native_signatures/MEDS` | v1.1.0 (`cb7df5b`) | one added function (`pmod_mat_rref`), in a separate file |
 
-Not switched yet: MEDS, ALTEQ and CSIDH/CSI-FiSh are still built from the copies in
+Not switched yet: ALTEQ and CSIDH/CSI-FiSh are still built from the copies in
 `GroupActions/<Action>/`.
 
 ## LESS
@@ -45,3 +46,23 @@ Not switched yet: MEDS, ALTEQ and CSIDH/CSI-FiSh are still built from the copies
   `generator_sample`, `generator_rref_expand`, `generator_monomial_mul`,
   `compress_rref` and `expand_to_rref` (`codes.h`), `monomial_sample_prikey` and
   `monomial_inv` (`monomial_mat.h`), and `fq_mul` (`fq_arith.h`).
+
+## MEDS
+
+- **Upstream:** MEDS reference implementation (also the optimized one), tag
+  `v1.1.0` (commit `cb7df5b`), directory `ref/`.
+- **Compiled:** `util.c`, `fips202.c` and `matrixmod.c`, with `-DMEDS9923` (CMake's
+  `MEDS_PARAM`). As in upstream's Makefile, `params.h` (all parameter sets) and
+  `api.h` are generated into the build directory by upstream's `params.py`
+  (`params.py -p`, `params.py -a MEDS9923`).
+- **Not compiled:** the signature scheme (`meds.c`, `seed.c`, `bitstream.c`, ...) and
+  `randombytes.c` (NIST's KAT DRBG). The wrapper samples with OpenSSL `RAND_bytes`.
+- **Changes:** no upstream file is modified. GATOR adds `pmod_mat_rref` (reduced row
+  echelon form with pivot columns, variable time) in
+  `GroupActions/MEDS/meds_extensions.{c,h}`, compiled into the MEDS core.
+- **Wrapper:** `GroupActions/MEDS/MEDSAction.{hpp,cpp}`. The group consists of pairs
+  (A, B) of invertible matrices and the set of k-dimensional matrix codes, with
+  generator matrices in RREF. It uses `pi`, `rnd_inv_matrix` and `rnd_sys_mat`
+  (`util.h`), `pmod_mat_mul` and `pmod_mat_inv` (`matrixmod.h`), and `pmod_mat_rref`.
+  Upstream `pi` takes non-const pointers but only reads its inputs, so the wrapper
+  casts away `const` at that call.

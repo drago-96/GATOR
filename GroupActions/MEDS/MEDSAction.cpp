@@ -8,6 +8,7 @@
 extern "C" {
 #include "fips202.h"
 #include "meds.h"
+#include "meds_extensions.h"
 #include "util.h"
 }
 
@@ -346,7 +347,11 @@ const MEDSGroup& MEDSAction::group() const {
 
 MEDSSetElement MEDSAction::act(const MEDSGroupElement& g, const MEDSSetElement& x) const {
     MEDSSetElement out;
-    pi(out.data().data(), g.A().data(), g.B().data(), x.data().data());
+    // Upstream pi() takes non-const pointers but only reads A, B and G.
+    pi(out.data().data(),
+       const_cast<pmod_mat_t*>(g.A().data()),
+       const_cast<pmod_mat_t*>(g.B().data()),
+       const_cast<pmod_mat_t*>(x.data().data()));
     systematize_or_throw(out.data());
     return out;
 }

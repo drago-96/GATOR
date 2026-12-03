@@ -8,7 +8,7 @@ from GroupActions.native_loader import load_native_module
 def load_meds_py():
     return load_native_module(
         "meds_action_py",
-        Path(__file__).resolve().parent / "ref",
+        Path(__file__).resolve().parent,
         "make build-meds",
     )
 

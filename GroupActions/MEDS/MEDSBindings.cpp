@@ -13,6 +13,7 @@
 extern "C" {
 #include "matrixmod.h"
 #include "meds.h"
+#include "meds_extensions.h"
 }
 
 namespace py = pybind11;

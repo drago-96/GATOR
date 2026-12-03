@@ -16,7 +16,7 @@ NATIVE_CXXFLAGS ?= -O3 -march=native -mtune=native -funroll-loops -ftree-vectori
 CSIDH_DIR := GroupActions/CSIDH/implementation
 CSIDH_BITS ?= 512
 CSIDH_USE_ASM ?= auto
-MEDS_DIR := GroupActions/MEDS/ref
+MEDS_DIR := GroupActions/MEDS
 MEDS_PARAM ?= MEDS9923
 LESS_DIR := GroupActions/LESS
 LESS_CATEGORY ?= 252
@@ -182,7 +182,6 @@ clean-csidh:
 	rm -f $(CSIDH_DIR)/csidh_py*.so $(CSIDH_DIR)/*.o $(CSIDH_DIR)/p$(CSIDH_BITS)/*.o
 
 clean-meds:
-	$(MAKE) -C $(MEDS_DIR) clean >/dev/null 2>&1 || true
 	rm -f $(MEDS_DIR)/meds_action_py*.so
 
 clean-less:
