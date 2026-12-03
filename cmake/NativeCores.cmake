@@ -28,8 +28,12 @@ endfunction()
 
 set(CSIDH_REF_DIR "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/CSIDH/implementation")
 set(MEDS_REF_DIR "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/MEDS/ref")
-set(LESS_REF_DIR "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/LESS/implementation")
-set(LESS_OPT_DIR "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/LESS/optimized")
+# Upstream sources (git submodules, see native_signatures/README.md and
+# GroupActions/PROVENANCE.md).
+set(NATIVE_SIGNATURES_DIR "${ADAPTOR_SIGNATURE_ROOT}/native_signatures")
+set(LESS_UPSTREAM_DIR "${NATIVE_SIGNATURES_DIR}/LESS")
+set(LESS_REF_DIR "${LESS_UPSTREAM_DIR}/Reference_Implementation")
+set(LESS_OPT_DIR "${LESS_UPSTREAM_DIR}/Optimized_Implementation")
 set(ALTEQ_REF_DIR "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/ALTEQ/implementation")
 set(GROUP_ACTIONS_DIR "${ADAPTOR_SIGNATURE_ROOT}/GroupActions")
 set(GROUP_ACTIONS_ALTEQ_DIR "${GROUP_ACTIONS_DIR}/ALTEQ")
@@ -44,6 +48,15 @@ set(MEDS_GENERATED_DIR "${CMAKE_BINARY_DIR}/generated/meds/${MEDS_PARAM}")
 set(MEDS_PARAMS_H "${MEDS_GENERATED_DIR}/meds_params.h")
 set(ALTEQ_GENERATED_DIR "${CMAKE_BINARY_DIR}/generated/alteq/${ALTEQ_API}")
 set(ALTEQ_API_H "${ALTEQ_GENERATED_DIR}/api.h")
+
+# require_upstream(<name> <file>): fail early if a submodule is not checked out.
+function(require_upstream name file)
+    if(NOT EXISTS "${file}")
+        message(FATAL_ERROR "${name} upstream sources not found (${file}). "
+            "Run: git submodule update --init --recursive")
+    endif()
+endfunction()
+require_upstream(LESS "${LESS_REF_DIR}/lib/codes.c")
 
 find_package(OpenSSL REQUIRED)
 find_package(PkgConfig QUIET)
@@ -324,39 +337,5 @@ if(NOT TARGET less_core)
             $<$<COMPILE_LANGUAGE:C>:${LESS_CORE_OPTIONS}>
         )
     endif()
-    target_compile_definitions(less_core PRIVATE
-        ${LESS_COMPILE_DEFINITIONS}
-        shake128_absorb=less_shake128_absorb
-        shake128_squeezeblocks=less_shake128_squeezeblocks
-        shake128_inc_init=less_shake128_inc_init
-        shake128_inc_absorb=less_shake128_inc_absorb
-        shake128_inc_finalize=less_shake128_inc_finalize
-        shake128_inc_squeeze=less_shake128_inc_squeeze
-        shake256_absorb=less_shake256_absorb
-        shake256_squeezeblocks=less_shake256_squeezeblocks
-        shake256_inc_init=less_shake256_inc_init
-        shake256_inc_absorb=less_shake256_inc_absorb
-        shake256_inc_finalize=less_shake256_inc_finalize
-        shake256_inc_squeeze=less_shake256_inc_squeeze
-        shake128=less_shake128
-        shake256=less_shake256
-        sha3_256_inc_init=less_sha3_256_inc_init
-        sha3_256_inc_absorb=less_sha3_256_inc_absorb
-        sha3_256_inc_finalize=less_sha3_256_inc_finalize
-        sha3_256=less_sha3_256
-        sha3_384_inc_init=less_sha3_384_inc_init
-        sha3_384_inc_absorb=less_sha3_384_inc_absorb
-        sha3_384_inc_finalize=less_sha3_384_inc_finalize
-        sha3_384=less_sha3_384
-        sha3_512_inc_init=less_sha3_512_inc_init
-        sha3_512_inc_absorb=less_sha3_512_inc_absorb
-        sha3_512_inc_finalize=less_sha3_512_inc_finalize
-        sha3_512=less_sha3_512
-        KeccakF1600_StateExtractBytes=less_KeccakF1600_StateExtractBytes
-        KeccakF1600_StateXORBytes=less_KeccakF1600_StateXORBytes
-        KeccakF1600_StatePermute=less_KeccakF1600_StatePermute
-        platform_csprng_state=less_platform_csprng_state
-        initialize_csprng=less_initialize_csprng
-        initialize_csprng_ds=less_initialize_csprng_ds
-    )
+    target_compile_definitions(less_core PRIVATE ${LESS_COMPILE_DEFINITIONS})
 endif()

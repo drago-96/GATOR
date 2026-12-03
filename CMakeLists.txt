@@ -85,5 +85,5 @@ target_include_directories(less_action_py PRIVATE
 )
 target_compile_definitions(less_action_py PRIVATE ${LESS_COMPILE_DEFINITIONS})
 set_target_properties(less_action_py PROPERTIES
-    LIBRARY_OUTPUT_DIRECTORY "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/LESS/implementation"
+    LIBRARY_OUTPUT_DIRECTORY "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/LESS"
 )
