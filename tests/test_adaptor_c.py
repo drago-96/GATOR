@@ -1,6 +1,6 @@
 import unittest
 
-import AdaptorSignatureC.adaptor_signature_c as native_c
+import AdaptorSignatureC as native_c
 from Puncturable_PRF import pprf_native as pprf
 
 from AdaptorSignatureC import (

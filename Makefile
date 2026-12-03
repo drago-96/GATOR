@@ -74,9 +74,12 @@ build-pprf:
 	$(CMAKE) $(NATIVE_CMAKE_ARGS)
 	$(CMAKE) --build $(NATIVE_BUILD_DIR) --target pprf_native
 
+# Builds the per-action modules adaptor_signature_c_<action> (and removes the
+# former combined module adaptor_signature_c.*.so left by older builds).
 build-adaptor-c:
 	$(CMAKE) $(NATIVE_CMAKE_ARGS)
 	$(CMAKE) --build $(ADAPTOR_C_BUILD_DIR) --target adaptor_signature_c
+	rm -f $(ADAPTOR_C_DIR)/adaptor_signature_c.*.so
 
 build-csidh:
 	$(CMAKE) $(NATIVE_CMAKE_ARGS)
