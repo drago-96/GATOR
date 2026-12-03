@@ -2,12 +2,12 @@
 
 #include <algorithm>
 #include <cstring>
+#include <openssl/rand.h>
 #include <stdexcept>
 
 extern "C" {
 #include "fips202.h"
 #include "meds.h"
-#include "randombytes.h"
 #include "util.h"
 }
 
@@ -22,6 +22,14 @@ constexpr std::size_t FIELD_BITS = GFq_bits;
 constexpr std::size_t GROUP_FIELD_COUNT = A_LEN + B_LEN;
 constexpr std::size_t GROUP_PACKED_SIZE = (GROUP_FIELD_COUNT * FIELD_BITS + 7) / 8;
 constexpr std::size_t GROUP_NATIVE_SIZE = GROUP_FIELD_COUNT * sizeof(pmod_mat_t);
+
+// Fresh seeds from the OS (as for LESS and ALTEQ). MEDS's own randombytes() is the
+// NIST KAT DRBG, which repeats the same sequence in every process unless seeded.
+void checked_rand_bytes(unsigned char* out, std::size_t len) {
+    if (RAND_bytes(out, static_cast<int>(len)) != 1) {
+        throw std::runtime_error("OpenSSL RAND_bytes failed");
+    }
+}
 
 template <class T>
 std::vector<std::uint8_t> serialize_vector(const std::vector<T>& xs) {
@@ -252,8 +260,8 @@ MEDSGroupElement MEDSGroup::sample() const {
     MEDSGroupElement g;
     uint8_t seed_A[MEDS_pub_seed_bytes];
     uint8_t seed_B[MEDS_pub_seed_bytes];
-    randombytes(seed_A, MEDS_pub_seed_bytes);
-    randombytes(seed_B, MEDS_pub_seed_bytes);
+    checked_rand_bytes(seed_A, MEDS_pub_seed_bytes);
+    checked_rand_bytes(seed_B, MEDS_pub_seed_bytes);
     rnd_inv_matrix(g.A().data(), MEDS_m, MEDS_m, seed_A, MEDS_pub_seed_bytes);
     rnd_inv_matrix(g.B().data(), MEDS_n, MEDS_n, seed_B, MEDS_pub_seed_bytes);
     return g;
@@ -358,7 +366,7 @@ MEDSSetElement MEDSAction::deserialize(const std::vector<std::uint8_t>& blob) co
 MEDSSetElement sample_meds_base_element() {
     MEDSSetElement X;
     uint8_t seed[MEDS_pub_seed_bytes];
-    randombytes(seed, MEDS_pub_seed_bytes);
+    checked_rand_bytes(seed, MEDS_pub_seed_bytes);
     rnd_sys_mat(X.data().data(), MEDS_k, MEDS_m * MEDS_n, seed, MEDS_pub_seed_bytes);
     return X;
 }
