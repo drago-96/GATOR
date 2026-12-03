@@ -13,14 +13,16 @@ The upstream implementations are in `native_signatures/`: git submodules, except
 ALTEQ, whose package is downloaded and checked by `make fetch-alteq`. These are
 the same sources that `native_signatures/run_native_benchmarks.py` benchmarks as
 stand-alone signature schemes. The build (`cmake/NativeCores.cmake`) compiles the
-listed upstream files directly from there. Anything GATOR adds to or changes in
+listed upstream files directly from there; only for CSIDH a few files are compiled
+from edited copies in the build tree. Anything GATOR adds to or changes in
 upstream code is listed below, per action.
 
 Each action is built into its own Python modules (`adaptor_signature_c_<action>`
-for the protocol, `<action>_action_py` for the Python reference code). No binary
+for the protocol; `less_action_py`, `meds_action_py`, `alteq_action_py` and
+`csidh_py` for the Python reference code). No binary
 contains two cores, so upstream symbol names are kept as they are.
 
-| Action | Upstream (submodule) | Version | Changes to upstream code |
+| Action | Upstream source | Version | Changes to upstream code |
 |---|---|---|---|
 | LESS | `native_signatures/LESS` | v2.0.0 (`c575939`) | none |
 | MEDS | `native_signatures/MEDS` | v1.1.0 (`cb7df5b`) | one added function (`pmod_mat_rref`), in a separate file |

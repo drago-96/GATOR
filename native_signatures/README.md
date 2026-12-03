@@ -1,8 +1,11 @@
 # Native signature benchmarks
 
-Benchmarks of the native LESS, MEDS, and ALTEQ signature schemes on the same
-machine as GATOR, for the comparison with the base scheme Σ_G in the paper
+Benchmarks of the native LESS, MEDS, ALTEQ, and CSI-FiSh signature schemes on the
+same machine as GATOR, for the comparison with the base scheme Σ_G in the paper
 (Section 5.5, Table 7).
+
+GATOR's group actions are built from the same sources: see
+`GroupActions/PROVENANCE.md` for which files are compiled and what GATOR adds or changes.
 
 - `bench_nist_sign.c`: common timing harness against the NIST signature API
   (`crypto_sign_keypair`, `crypto_sign`, `crypto_sign_open`). It reports public-key,
@@ -19,13 +22,13 @@ machine as GATOR, for the comparison with the base scheme Σ_G in the paper
 | LESS | submodule `LESS` (github.com/less-sig/LESS) | tag `v2.0.0` | release matching the round-2 specification cited in the paper (LESS-252-192: t=192, w=36, s=2). The later `v2.1.x` ("CHES") code is faster. |
 | MEDS | submodule `MEDS` (github.com/MEDSpqc/meds) | tag `v1.1.0` | same date (2023-07-26) as the MEDS specification cited in the paper |
 | ALTEQ | `ALTEQ/`, unpacked, **not in git** | `ALTEQ_code_2024.03.05` | matches the cited specification (version 2024-03-05) |
-| CSI-FiSh | submodule `CSI-FiSh` (github.com/KULeuven-COSIC/CSI-FiSh) | `a7ccb87` (master, 2023-06-24) | latest upstream; the same code GATOR's CSIDH action is based on |
+| CSI-FiSh | submodule `CSI-FiSh` (github.com/KULeuven-COSIC/CSI-FiSh) | `a7ccb87` (master, 2023-06-24) | latest upstream; GATOR's CSIDH/CSI-FiSh actions are built from it |
 
 ```sh
 # from the repository root
 git submodule update --init native_signatures/LESS native_signatures/MEDS native_signatures/CSI-FiSh
-# ALTEQ: download and unpack into native_signatures/ALTEQ/
-curl -LO https://pqcalteq.github.io/ALTEQ_code_2024.03.05.zip
+# ALTEQ: download, unpack into native_signatures/ALTEQ/ and check (deploy/fetch_alteq.sh)
+make fetch-alteq
 ```
 
 ALTEQ package:

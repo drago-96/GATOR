@@ -1,13 +1,13 @@
 # Benchmark deployment (PKC 2027 camera-ready)
 
 Scripts to run all benchmarks for the paper on one rented x86-64 machine:
-GATOR (Tables 2, 4–6, Fig. 7) and the native LESS, MEDS, and ALTEQ schemes
-(Table 7). Everything is prepared and smoke-tested before the long runs start.
+GATOR (Tables 2, 4–6, Fig. 7) and the native LESS, MEDS, ALTEQ, and CSI-FiSh
+schemes (Table 7). Everything is prepared and smoke-tested before the long runs start.
 
 | Script | What it does | Duration |
 |---|---|---|
-| `setup.sh` | system packages, `deploy/.venv`, LESS/MEDS submodules, ALTEQ download + check, build | ~5–10 min |
-| `smoke_test.sh` | environment check, build, unit + interop tests, both benchmark scripts with `--quick`, output check | ~10–20 min |
+| `setup.sh` | system packages, `deploy/.venv`, LESS/MEDS/CSI-FiSh submodules, ALTEQ download + check (`fetch_alteq.sh`), build | ~5–10 min |
+| `smoke_test.sh` | environment check, build, golden digests, unit + interop tests, both benchmark scripts with `--quick`, output check | ~10–20 min |
 | `run_native.sh` | all native recipes for this CPU, 100 iterations, pinned | ~5–10 min |
 | `run_gator.sh` | standard tables, then pre-signing sweeps, then the Fig. 7 plot (paper settings) | up to ~6 h |
 
@@ -34,6 +34,7 @@ timing runs are single-threaded and pinned to one core (`PIN_CPU`, default core 
 git clone --recurse-submodules https://github.com/drago-96/GATOR.git && cd GATOR
 ./deploy/setup.sh
 ./deploy/smoke_test.sh            # must end with "SMOKE TEST PASSED"
+                                  # (its golden step compares x86 against the ARM reference digests)
 
 # 2. Long runs inside tmux, so they survive SSH disconnects:
 tmux new -s bench

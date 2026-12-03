@@ -105,6 +105,7 @@ make test-less
 make test-alteq
 make test-adaptor-c
 make test-all
+make test-golden     # native group actions against tests/golden/golden_actions.txt
 ```
 
 Select a specific Python interpreter with `PYTHON`:
