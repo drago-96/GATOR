@@ -26,7 +26,6 @@ function(enable_native_c_optimizations target_name)
     message(STATUS "${target_name} optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize")
 endfunction()
 
-set(CSIDH_REF_DIR "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/CSIDH/implementation")
 # Upstream sources (git submodules, see native_signatures/README.md and
 # GroupActions/PROVENANCE.md).
 set(NATIVE_SIGNATURES_DIR "${ADAPTOR_SIGNATURE_ROOT}/native_signatures")
@@ -34,6 +33,7 @@ set(LESS_UPSTREAM_DIR "${NATIVE_SIGNATURES_DIR}/LESS")
 set(LESS_REF_DIR "${LESS_UPSTREAM_DIR}/Reference_Implementation")
 set(LESS_OPT_DIR "${LESS_UPSTREAM_DIR}/Optimized_Implementation")
 set(MEDS_REF_DIR "${NATIVE_SIGNATURES_DIR}/MEDS/ref")
+set(CSIDH_REF_DIR "${NATIVE_SIGNATURES_DIR}/CSI-FiSh/implementation")
 # ALTEQ is not a submodule: `make fetch-alteq` downloads and checks it.
 set(ALTEQ_REF_DIR "${NATIVE_SIGNATURES_DIR}/ALTEQ/Reference_Implementation")
 set(GROUP_ACTIONS_DIR "${ADAPTOR_SIGNATURE_ROOT}/GroupActions")
@@ -61,6 +61,7 @@ function(require_upstream name file hint)
 endfunction()
 require_upstream(LESS "${LESS_REF_DIR}/lib/codes.c" "git submodule update --init --recursive")
 require_upstream(MEDS "${MEDS_REF_DIR}/matrixmod.c" "git submodule update --init --recursive")
+require_upstream(CSI-FiSh "${CSIDH_REF_DIR}/csidh.c" "git submodule update --init --recursive")
 require_upstream(ALTEQ "${ALTEQ_REF_DIR}/atf.c" "make fetch-alteq")
 
 find_package(OpenSSL REQUIRED)
@@ -271,15 +272,46 @@ if(NOT TARGET csidh_core)
         message(FATAL_ERROR "CSIDH_USE_ASM must be AUTO, ON, or OFF")
     endif()
 
+    # GATOR's edits to upstream files are applied to copies in the build tree
+    # (cmake/PatchCsidh.cmake); the submodule itself is never modified.
+    set(CSIDH_PATCHED_DIR "${CMAKE_BINARY_DIR}/generated/csidh")
+    set(CSIDH_PATCH_SCRIPT "${ADAPTOR_SIGNATURE_ROOT}/cmake/PatchCsidh.cmake")
     if(CSIDH_USE_SELECTED_ASM)
-        set(CSIDH_UINT_SOURCE "${CSIDH_ASM_UINT}")
-        set(CSIDH_FP_SOURCE "${CSIDH_ASM_FP}")
-        set_source_files_properties("${CSIDH_UINT_SOURCE}" "${CSIDH_FP_SOURCE}" PROPERTIES LANGUAGE ASM)
-        message(STATUS "CSIDH arithmetic: optimized assembly (${CSIDH_UINT_SOURCE}, ${CSIDH_FP_SOURCE})")
+        # Upstream assembly with `.hidden` data symbols, for shared objects.
+        set(CSIDH_UINT_SOURCE "${CSIDH_PATCHED_DIR}/p${CSIDH_BITS}/uint.s")
+        set(CSIDH_FP_SOURCE "${CSIDH_PATCHED_DIR}/p${CSIDH_BITS}/fp.s")
+        add_custom_command(
+            OUTPUT "${CSIDH_UINT_SOURCE}" "${CSIDH_FP_SOURCE}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${CSIDH_PATCHED_DIR}/p${CSIDH_BITS}"
+            COMMAND "${CMAKE_COMMAND}" "-DSRC_DIR=${CSIDH_REF_DIR}" "-DOUT_DIR=${CSIDH_PATCHED_DIR}"
+                "-DBITS=${CSIDH_BITS}" -DEDITS=asm -P "${CSIDH_PATCH_SCRIPT}"
+            DEPENDS "${CSIDH_ASM_UINT}" "${CSIDH_ASM_FP}" "${CSIDH_PATCH_SCRIPT}"
+            COMMENT "CSIDH: p${CSIDH_BITS} assembly with hidden data symbols"
+            VERBATIM
+        )
+        set_source_files_properties("${CSIDH_UINT_SOURCE}" "${CSIDH_FP_SOURCE}" PROPERTIES
+            LANGUAGE ASM GENERATED TRUE COMPILE_OPTIONS "-Wa,--noexecstack")
+        message(STATUS "CSIDH arithmetic: optimized assembly (${CSIDH_ASM_UINT}, ${CSIDH_ASM_FP})")
     else()
         set(CSIDH_UINT_SOURCE "${CSIDH_REF_DIR}/uint.c")
         set(CSIDH_FP_SOURCE "${CSIDH_REF_DIR}/fp.c")
         message(STATUS "CSIDH arithmetic: generic C")
+    endif()
+
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
+        set(CSIDH_CSIDH_SOURCE "${CSIDH_REF_DIR}/csidh.c")
+    else()
+        # csidh.c's unused rdtsc() helper is x86-only inline assembly.
+        set(CSIDH_CSIDH_SOURCE "${CSIDH_PATCHED_DIR}/csidh.c")
+        add_custom_command(
+            OUTPUT "${CSIDH_CSIDH_SOURCE}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${CSIDH_PATCHED_DIR}"
+            COMMAND "${CMAKE_COMMAND}" "-DSRC_DIR=${CSIDH_REF_DIR}" "-DOUT_DIR=${CSIDH_PATCHED_DIR}"
+                "-DBITS=${CSIDH_BITS}" -DEDITS=no_rdtsc -P "${CSIDH_PATCH_SCRIPT}"
+            DEPENDS "${CSIDH_REF_DIR}/csidh.c" "${CSIDH_PATCH_SCRIPT}"
+            COMMENT "CSIDH: csidh.c without the x86-only rdtsc() helper"
+            VERBATIM
+        )
     endif()
 
     set(CSIDH_CORE_SOURCES
@@ -288,28 +320,31 @@ if(NOT TARGET csidh_core)
         "${CSIDH_UINT_SOURCE}"
         "${CSIDH_FP_SOURCE}"
         "${CSIDH_REF_DIR}/mont.c"
-        "${CSIDH_REF_DIR}/csidh.c"
+        "${CSIDH_CSIDH_SOURCE}"
         "${CSIDH_REF_DIR}/reduce.c"
         "${CSIDH_REF_DIR}/classgroup.c"
-        "${CSIDH_REF_DIR}/group_wrapper.cpp"
+        "${GROUP_ACTIONS_CSIDH_DIR}/group_wrapper.cpp"
     )
-    set(CSIDH_RANDOMBYTES_SOURCES
-        "${CSIDH_REF_DIR}/p${CSIDH_BITS}/constants.c"
-        "${CSIDH_REF_DIR}/rng.c"
-        "${CSIDH_REF_DIR}/mont.c"
-        "${CSIDH_REF_DIR}/csidh.c"
-        "${CSIDH_REF_DIR}/reduce.c"
-        "${CSIDH_REF_DIR}/classgroup.c"
-    )
-    if(NOT CSIDH_USE_SELECTED_ASM)
-        list(APPEND CSIDH_RANDOMBYTES_SOURCES "${CSIDH_UINT_SOURCE}" "${CSIDH_FP_SOURCE}")
-    endif()
-    set_source_files_properties(${CSIDH_RANDOMBYTES_SOURCES}
-        PROPERTIES COMPILE_DEFINITIONS "randombytes=csidh_randombytes")
 
     add_library(csidh_core OBJECT ${CSIDH_CORE_SOURCES})
-    set_target_properties(csidh_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    # ISO C11 as in upstream's Makefile and the native benchmark: upstream's integer
+    # type is called `uint`, which <sys/types.h> also defines in GNU C modes (and on
+    # macOS unless _POSIX_C_SOURCE is set). The C++ side: csidh_upstream.hpp.
+    set_target_properties(csidh_core PROPERTIES
+        POSITION_INDEPENDENT_CODE ON
+        C_STANDARD 11
+        C_STANDARD_REQUIRED ON
+        C_EXTENSIONS OFF
+    )
+    if(APPLE)
+        target_compile_definitions(csidh_core PRIVATE
+            $<$<COMPILE_LANGUAGE:C>:_POSIX_C_SOURCE=200809L>)
+    endif()
+    # xkcp_shim provides the SHAKE128 of XKCP's SimpleFIPS202.h (via OpenSSL), which
+    # CSI-FiSh's parameters.h includes.
     target_include_directories(csidh_core PUBLIC
+        "${GROUP_ACTIONS_CSIDH_DIR}"
+        "${GROUP_ACTIONS_CSIDH_DIR}/xkcp_shim"
         "${CSIDH_REF_DIR}"
         "${CSIDH_REF_DIR}/p${CSIDH_BITS}"
         "${GMP_INCLUDE_DIR}"

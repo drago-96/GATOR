@@ -10,13 +10,6 @@ build/
 *.dSYM/
 Puncturable_PRF/build/
 Puncturable_PRF/pprf_native*.so
-GroupActions/CSIDH/implementation/csidh_py*.so
-GroupActions/CSIDH/implementation/test
-GroupActions/CSIDH/implementation/testcsifish
-GroupActions/CSIDH/implementation/wrapper_test
-GroupActions/CSIDH/implementation/main
-GroupActions/CSIDH/implementation/bench
-GroupActions/CSIDH/implementation/disttest
 benchmark_data/*
 !benchmark_data/README.md
 !benchmark_data/csifish_standard_full.csv

@@ -25,9 +25,7 @@ contains two cores, so upstream symbol names are kept as they are.
 | LESS | `native_signatures/LESS` | v2.0.0 (`c575939`) | none |
 | MEDS | `native_signatures/MEDS` | v1.1.0 (`cb7df5b`) | one added function (`pmod_mat_rref`), in a separate file |
 | ALTEQ | `native_signatures/ALTEQ` (downloaded) | `ALTEQ_code_2024.03.05` | three added functions, in a separate file that includes `atf.c`/`matrix.c` |
-
-Not switched yet: CSIDH/CSI-FiSh is still built from the copy in
-`GroupActions/CSIDH/implementation/`.
+| CSIDH, CSI-FiSh | `native_signatures/CSI-FiSh` | `a7ccb87` (master) | build-time copies: `.hidden` in the x86-64 assembly; `rdtsc()` commented out off x86 |
 
 ## LESS
 
@@ -101,3 +99,40 @@ Not switched yet: CSIDH/CSI-FiSh is still built from the copy in
   forms. The C wrapper uses
   `actingOnATFS_n`, `invertingOnATFS`, `columnsMatrix`, `columnsDecomposition` and
   `matrixMulColumnsRight`.
+
+## CSIDH and CSI-FiSh
+
+- **Upstream:** the CSI-FiSh implementation (which contains the CSIDH-512
+  arithmetic), commit `a7ccb87`, directory `implementation/`.
+- **Compiled:** `p512/constants.c`, `rng.c`, `mont.c`, `csidh.c`, `reduce.c` (which
+  includes `pool.c`), `classgroup.c` (which includes `HKZbasis.c`), and the field
+  arithmetic: `p512/uint.s` and `p512/fp.s` on x86-64 Linux, otherwise `uint.c` and
+  `fp.c` (CMake's `CSIDH_USE_ASM`, default `AUTO`). The C files are compiled as ISO
+  C11 (`-std=c11`), as in the native benchmark (upstream's Makefile uses `-std=c99`
+  or `-std=c11`), with `-D_POSIX_C_SOURCE=200809L` on macOS. Upstream names its
+  integer type `uint`, which `<sys/types.h>` also defines in GNU C mode and on macOS.
+- **Not compiled:** the CSI-FiSh signature (`csifish.c`, `merkletree.c`), tests and
+  benchmarks, and XKCP (see `xkcp_shim` below).
+- **Changes**, applied by `cmake/PatchCsidh.cmake` to copies in the build tree (the
+  submodule is not modified):
+  - x86-64: `p512/fp.s` and `p512/uint.s` get `.hidden` for the data symbols they
+    address RIP-relative (`p`, `fp_1`, `r_squared_mod_p`, `inv_min_p_mod_r`,
+    `p_minus_2`, `p_minus_1_halves`, `pbits`, `uint_1`). Upstream links them into
+    executables. A shared object (the Python modules) cannot be linked otherwise. Both
+    files are assembled with `-Wa,--noexecstack`.
+  - other architectures: `csidh.c` with its unused, x86-only `rdtsc()` helper
+    commented out (the same edit as in the native benchmark).
+- **GATOR additions** (in `GroupActions/CSIDH/`):
+  - `group_wrapper.{hpp,cpp}`: C++ classes for curves, exponent-vector group elements
+    (CSIDH), scalars modulo the class number (CSI-FiSh) and the action. They use
+    `action` (`csidh.h`), and `init_classgroup`, `sample_from_classgroup`,
+    `sample_mod_cn`, `mod_cn_2_vec` (`classgroup.c`) and `reduce` (`reduce.c`).
+  - `csidh_upstream.hpp`: includes upstream `csidh.h` from C++, renaming `uint` to
+    `uint_p512` while it does, because of the `<sys/types.h>` clash in C++. The
+    layout is the same and C symbols are not mangled.
+  - `xkcp_shim/libkeccak.a.headers/SimpleFIPS202.h`: upstream `parameters.h`
+    includes XKCP for SHAKE128. This header computes SHAKE128 with OpenSSL instead
+    of building XKCP. Among the compiled files, only `classgroup.c` uses it, to expand
+    random seeds (`EXPAND` in `sample_mod_cn_with_seed`).
+- **Wrapper:** `GroupActions/CSIDH/{CSIDHAction,CSIFiShAction}.{hpp,cpp}` on top of
+  `group_wrapper`.

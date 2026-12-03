@@ -9,9 +9,9 @@
 #include <gmp.h>
 
 
-extern "C" {
-    #include "csidh.h"
+#include "csidh_upstream.hpp"
 
+extern "C" {
     extern mpz_t cn;
 
     void init_classgroup(void);

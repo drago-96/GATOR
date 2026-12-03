@@ -13,7 +13,7 @@ NATIVE_BUILD_TYPE ?= $(GROUP_ACTION_BUILD_TYPE)
 NATIVE_CFLAGS ?= -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
 NATIVE_CXXFLAGS ?= -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
 
-CSIDH_DIR := GroupActions/CSIDH/implementation
+CSIDH_DIR := GroupActions/CSIDH
 CSIDH_BITS ?= 512
 CSIDH_USE_ASM ?= auto
 MEDS_DIR := GroupActions/MEDS
@@ -182,8 +182,7 @@ clean-adaptor-c:
 	rm -rf $(ADAPTOR_C_BUILD_DIR) $(ADAPTOR_C_DIR)/adaptor_signature_c*.so
 
 clean-csidh:
-	$(MAKE) -C $(CSIDH_DIR) clean >/dev/null 2>&1 || true
-	rm -f $(CSIDH_DIR)/csidh_py*.so $(CSIDH_DIR)/*.o $(CSIDH_DIR)/p$(CSIDH_BITS)/*.o
+	rm -f $(CSIDH_DIR)/csidh_py*.so
 
 clean-meds:
 	rm -f $(MEDS_DIR)/meds_action_py*.so

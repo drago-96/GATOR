@@ -39,7 +39,7 @@ elsewhere, set `OPENSSL_DIR` or `OPENSSL_ROOT_DIR`.
 |-- GroupActions/          # Generic group-action interfaces and concrete action packages
 |   |-- PROVENANCE.md      # What is compiled from upstream, and what GATOR adds or changes
 |   |-- ALTEQ/             # ALTEQ Python code, C++/C wrapper, bindings (core: native_signatures/ALTEQ)
-|   |-- CSIDH/             # CSIDH and CSI-FiSh Python wrappers, C++ bindings, and C implementation
+|   |-- CSIDH/             # CSIDH and CSI-FiSh Python code, C++ wrapper, bindings (core: native_signatures/CSI-FiSh)
 |   |-- LESS/              # LESS Python code, C++ wrapper, bindings (core: native_signatures/LESS)
 |   |-- MEDS/              # MEDS Python code, C++ wrapper, bindings (core: native_signatures/MEDS)
 |   `-- ZpStar/            # Small Zp* action used for default tests and examples
@@ -62,8 +62,8 @@ The top-level CMake project builds all native extension modules into their
 package directories. The `Makefile` wraps the common targets and passes the
 selected Python executable to CMake.
 
-The cores of the LESS and MEDS actions are compiled from the upstream
-implementations in `native_signatures/` (git submodules), and the ALTEQ core from
+The cores of the LESS, MEDS and CSIDH/CSI-FiSh actions are compiled from the
+upstream implementations in `native_signatures/` (git submodules), and the ALTEQ core from
 the ALTEQ package, which is downloaded and checked against a recorded digest (see
 `GroupActions/PROVENANCE.md`). Fetch them once after cloning:
 
@@ -123,8 +123,8 @@ make build-alteq ALTEQ_API=lp1
 make build-csidh CSIDH_BITS=512 CSIDH_USE_ASM=auto
 ```
 
-`CSIDH_USE_ASM=auto` uses the bundled optimized assembly when the selected
-parameter set and platform support it. Use `CSIDH_USE_ASM=OFF` to force generic
+`CSIDH_USE_ASM=auto` uses CSI-FiSh's optimized assembly when the selected
+parameter set and platform support it (x86-64 Linux). Use `CSIDH_USE_ASM=OFF` to force generic
 C, or `CSIDH_USE_ASM=ON` to require assembly.
 
 ## `AS.py` Access Point

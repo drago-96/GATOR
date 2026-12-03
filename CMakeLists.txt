@@ -34,7 +34,7 @@ target_include_directories(csidh_py PRIVATE
     "${GMP_INCLUDE_DIR}"
 )
 set_target_properties(csidh_py PROPERTIES
-    LIBRARY_OUTPUT_DIRECTORY "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/CSIDH/implementation"
+    LIBRARY_OUTPUT_DIRECTORY "${ADAPTOR_SIGNATURE_ROOT}/GroupActions/CSIDH"
 )
 
 pybind11_add_module(meds_action_py
