@@ -6,6 +6,11 @@ are appended to a CSV file together with machine, compiler, and source-commit
 information, so that the native schemes can be compared with GATOR on the
 same hardware.
 
+The source lists and flags mirror the upstream build files (LESS: CMakeLists,
+MEDS: ref/Makefile, ALTEQ: Makefile). Reference builds additionally use
+-march=native, as the GATOR native modules do. Recipes restricted to one
+architecture (AVX2: x86-64, NEON: arm64) are skipped elsewhere.
+
 The sources live in this directory (LESS and MEDS as git submodules, ALTEQ as
 an unpacked submission package); see README.md.
 
@@ -18,7 +23,6 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
-import glob
 import os
 import platform
 import shutil
@@ -49,33 +53,114 @@ RESULT_FIELDS = [
 ]
 META_FIELDS = ["recipe", "date", "host", "machine", "cpu", "compiler", "cflags", "source_commit"]
 
+X86 = ("x86_64", "amd64")
+ARM = ("arm64", "aarch64")
+
 
 @dataclass
 class Recipe:
     """How to compile one parameter set of one native scheme with the harness."""
 
-    name: str
     root: str  # directory relative to native_signatures/
-    sources: list[str]  # globs relative to root
-    exclude: list[str] = field(default_factory=list)  # substrings of paths to drop
+    sources: list[str]  # relative to root
     include_dirs: list[str] = field(default_factory=list)  # relative to root
     defines: list[str] = field(default_factory=list)
-    cflags: list[str] = field(default_factory=lambda: ["-O3", "-march=native"])
-    x86_only_cflags: list[str] = field(default_factory=list)
+    cflags: list[str] = field(default_factory=list)
     libs: list[str] = field(default_factory=list)
-    nist_rng: bool = False  # implementation ships the NIST AES-CTR DRBG
+    arch: tuple[str, ...] = ()  # empty: any architecture
+    init_header: str | None = None  # relative to native_signatures/
+    smlen_type: str | None = None  # override for HARNESS_SMLEN_T
+    openssl: bool = False
+    # Headers generated before compiling: {file name in the build dir: command run in root}.
+    generated: dict[str, list[str]] = field(default_factory=dict)
 
 
-# TODO: fill in once the sources are in place (they depend on the upstream
-# directory layouts). Each entry must compile to a binary exposing the NIST API
-# for exactly one parameter set:
-#   LESS-252-192 (AVX2 on x86, reference elsewhere), MEDS-9923, ALTEQ Balanced-I
-#   (optimized/AVX2 and reference).
-RECIPES: dict[str, Recipe] = {}
+LESS_SOURCES = [
+    "lib/codes.c", "lib/fips202.c", "lib/keccakf1600.c", "lib/LESS.c", "lib/monomial.c",
+    "lib/rng.c", "lib/seedtree.c", "lib/sign.c", "lib/utils.c", "lib/sort.c",
+    "lib/canonical.c", "lib/transpose.c",
+]
+LESS_252_192 = ["-DCATEGORY=252", "-DTARGET=192", "-DNDEBUG"]
+ALTEQ_CORE = ["atf.c", "compress.c", "expand.c", "field.c", "matrix.c", "sign.c"]
+ALTEQ_FE1_API = ["cat", "api/head_api.h", "api/api_fe1.h", "api/tail_api.h"]  # Balanced-I
+
+RECIPES: dict[str, Recipe] = {
+    # LESS-252-192 (round-2 parameters; LESS tag v2.0.0)
+    "LESS-252-192-ref": Recipe(
+        root="LESS/Reference_Implementation",
+        sources=LESS_SOURCES,
+        include_dirs=["include"],
+        defines=LESS_252_192,
+        cflags=["-O3", "-march=native", "-mtune=native", "-ftree-vectorize", "-funroll-loops"],
+        init_header="init/less_csprng.h",
+    ),
+    "LESS-252-192-avx2": Recipe(
+        root="LESS/Optimized_Implementation/avx2",
+        sources=LESS_SOURCES + ["lib/transpose_avx2.c", "lib/KeccakP-1600-AVX2.s"],
+        include_dirs=["include"],
+        defines=["-DUSE_AVX2"] + LESS_252_192,
+        cflags=["-O3", "-mavx2", "-mavx", "-mbmi2", "-mbmi", "-ftree-vectorize", "-funroll-loops"],
+        arch=X86,
+        init_header="init/less_csprng.h",
+    ),
+    "LESS-252-192-neon": Recipe(
+        root="LESS/Optimized_Implementation/neon",
+        sources=LESS_SOURCES + ["lib/transpose_neon.c"],
+        include_dirs=["include"],
+        defines=["-DUSE_NEON"] + LESS_252_192,
+        cflags=["-O3", "-march=native", "-flax-vector-conversions", "-ftree-vectorize", "-funroll-loops"],
+        arch=ARM,
+        init_header="init/less_csprng.h",
+    ),
+    # MEDS-9923 (MEDS tag v1.1.0; the reference implementation is also the optimized one)
+    "MEDS-9923-ref": Recipe(
+        root="MEDS/ref",
+        sources=["meds.c", "util.c", "seed.c", "osfreq.c", "fips202.c", "matrixmod.c", "bitstream.c", "randombytes.c"],
+        include_dirs=["NIST"],
+        defines=["-DMEDS9923"],
+        cflags=["-O3", "-march=native"],
+        libs=["-lssl", "-lcrypto"],
+        init_header="init/nist_drbg.h",
+        openssl=True,
+        generated={
+            "params.h": [sys.executable, "-I", "params.py", "-p"],
+            "api.h": [sys.executable, "-I", "params.py", "-a", "MEDS9923"],
+        },
+    ),
+    # ALTEQ Balanced-I (api_fe1: n=13, r=84, K=22, C=7; ALTEQ_code_2024.03.05)
+    "ALTEQ-Balanced-I-avx2": Recipe(
+        root="ALTEQ/Optimized_Implementation",
+        sources=ALTEQ_CORE + ["aes/aes256ctr.c", "aes/aes256.c", "keccak/KeccakSponge.c", "keccak/KeccakP-1600-AVX2.s"],
+        include_dirs=[".", "aes", "keccak"],
+        cflags=["-O3", "-mavx2", "-mssse3", "-maes", "-funroll-loops", "-Wno-unused-function"],
+        libs=["-lcrypto"],
+        arch=X86,
+        init_header="init/nist_drbg.h",
+        smlen_type="uint64_t",
+        openssl=True,
+        generated={"api.h": ALTEQ_FE1_API},
+    ),
+    "ALTEQ-Balanced-I-ref": Recipe(
+        root="ALTEQ/Reference_Implementation",
+        sources=ALTEQ_CORE + ["aes/aes256.c", "keccak/Keccak-readable-and-compact.c"],
+        include_dirs=[".", "aes", "keccak"],
+        defines=["-DVEC_MODE"],
+        cflags=["-O3", "-march=native", "-funroll-loops", "-Wno-unused-function"],
+        libs=["-lcrypto"],
+        init_header="init/nist_drbg.h",
+        smlen_type="uint64_t",
+        openssl=True,
+        generated={"api.h": ALTEQ_FE1_API},
+    ),
+}
 
 
 def run(cmd: list[str], **kw) -> str:
     return subprocess.run(cmd, check=True, capture_output=True, text=True, **kw).stdout
+
+
+def machine() -> str:
+    return platform.machine().lower()
 
 
 def cpu_model() -> str:
@@ -91,41 +176,52 @@ def cpu_model() -> str:
     return platform.processor() or "unknown"
 
 
+def openssl_flags() -> list[str]:
+    prefix = os.environ.get("OPENSSL_DIR") or os.environ.get("OPENSSL_ROOT_DIR")
+    if not prefix and sys.platform == "darwin" and shutil.which("brew"):
+        try:
+            prefix = run(["brew", "--prefix", "openssl@3"]).strip()
+        except subprocess.CalledProcessError:
+            prefix = None
+    return [f"-I{prefix}/include", f"-L{prefix}/lib"] if prefix else []
+
+
 def source_commit(root: Path) -> str:
     try:
-        return run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"]).strip()
+        return run(["git", "-C", str(root), "describe", "--tags", "--always", "--dirty"]).strip()
     except (OSError, subprocess.CalledProcessError):
         return "not-a-git-checkout"
 
 
-def build(recipe: Recipe, cc: str, build_dir: Path) -> tuple[Path, list[str]]:
+def build(name: str, recipe: Recipe, cc: str, build_root: Path) -> tuple[Path, list[str]]:
     root = HERE / recipe.root
     if not root.is_dir():
         raise FileNotFoundError(f"{root} not found; see native_signatures/README.md")
-    sources = sorted(
-        {
-            path
-            for pattern in recipe.sources
-            for path in glob.glob(str(root / pattern), recursive=True)
-            if not any(token in path for token in recipe.exclude)
-        }
-    )
-    if not sources:
-        raise FileNotFoundError(f"no sources matched for {recipe.name}")
-    cflags = list(recipe.cflags)
-    if platform.machine().lower() in ("x86_64", "amd64"):
-        cflags += recipe.x86_only_cflags
-    defines = list(recipe.defines) + (["-DHARNESS_NIST_RNG"] if recipe.nist_rng else [])
-    includes = [f"-I{root / d}" for d in recipe.include_dirs]
-    out = build_dir / recipe.name
-    cmd = [cc, *cflags, *defines, *includes, str(HARNESS), *sources, "-o", str(out), *recipe.libs]
+    out_dir = build_root / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for header, cmd in recipe.generated.items():
+        (out_dir / header).write_text(run(cmd, cwd=root))
+    sources = [str(root / s) for s in recipe.sources]
+    missing = [s for s in sources if not Path(s).exists()]
+    if missing:
+        raise FileNotFoundError(f"{name}: missing sources {missing}")
+    defines = list(recipe.defines)
+    if recipe.init_header:
+        defines.append(f'-DHARNESS_INIT_HEADER="{HERE / recipe.init_header}"')
+    if recipe.smlen_type:
+        defines.append(f"-DHARNESS_SMLEN_T={recipe.smlen_type}")
+    includes = [f"-I{out_dir}"] + [f"-I{root / d}" for d in recipe.include_dirs]
+    extra = openssl_flags() if recipe.openssl else []
+    binary = out_dir / "bench"
+    cmd = [cc, *recipe.cflags, *defines, *includes, *extra, str(HARNESS), *sources, "-o", str(binary), *recipe.libs]
     subprocess.run(cmd, check=True)
-    return out, cflags + defines
+    return binary, recipe.cflags + recipe.defines
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--schemes", default="all", help="Comma-separated recipe names, or 'all'.")
+    parser.add_argument("--list", action="store_true", help="List the recipes and exit.")
     parser.add_argument("--iterations", type=int, default=100)
     parser.add_argument("--mlen", type=int, default=32, help="Message length in bytes.")
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"))
@@ -134,10 +230,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, default=None, help="CSV to append to (default: results/<host>.csv).")
     args = parser.parse_args(argv)
 
-    if not RECIPES:
-        raise SystemExit("No recipes configured yet; see the TODO in run_native_benchmarks.py.")
+    if args.list:
+        for name, recipe in RECIPES.items():
+            print(f"{name:24s} {recipe.root}  arch={','.join(recipe.arch) or 'any'}")
+        return
     names = list(RECIPES) if args.schemes == "all" else args.schemes.split(",")
-    args.build_dir.mkdir(parents=True, exist_ok=True)
     out = args.out or HERE / "results" / f"{socket.gethostname()}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     compiler = run([args.cc, "--version"]).splitlines()[0]
@@ -149,7 +246,10 @@ def main(argv: list[str] | None = None) -> None:
             writer.writeheader()
         for name in names:
             recipe = RECIPES[name]
-            binary, flags = build(recipe, args.cc, args.build_dir)
+            if recipe.arch and machine() not in recipe.arch:
+                print(f"{name}: skipped (needs {'/'.join(recipe.arch)}, this is {machine()})")
+                continue
+            binary, flags = build(name, recipe, args.cc, args.build_dir)
             cmd = [str(binary), str(args.iterations), str(args.mlen)]
             if args.pin_cpu is not None and shutil.which("taskset"):
                 cmd = ["taskset", "-c", str(args.pin_cpu), *cmd]
@@ -166,7 +266,11 @@ def main(argv: list[str] | None = None) -> None:
                 source_commit=source_commit(HERE / recipe.root),
             )
             writer.writerow(row)
-            print(f"{name}: sign {row['sign_ms_median']} ms (median), sig {row['sig_bytes_mean']} B, pk {row['pk_bytes']} B")
+            print(
+                f"{name}: sign {float(row['sign_ms_median']):.3f} ms (median), "
+                f"verify {float(row['verify_ms_median']):.3f} ms, "
+                f"sig {float(row['sig_bytes_mean']):.0f} B (max {row['sig_bytes_max']}), pk {row['pk_bytes']} B"
+            )
     print(f"Results appended to {out}")
 
 

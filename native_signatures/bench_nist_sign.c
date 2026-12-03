@@ -26,9 +26,18 @@ static uint64_t cycles_now(void) { return __rdtsc(); }
 static uint64_t cycles_now(void) { return 0; }
 #endif
 
-#ifdef HARNESS_NIST_RNG
-/* Implementations shipping the NIST AES-CTR DRBG need it to be seeded. */
-void randombytes_init(unsigned char *entropy_input, unsigned char *personalization_string, int security_strength);
+/* Per-scheme RNG seeding: HARNESS_INIT_HEADER names a header defining
+ * `static void harness_init(void)` (see init/). */
+#ifdef HARNESS_INIT_HEADER
+#include HARNESS_INIT_HEADER
+#else
+static void harness_init(void) {}
+#endif
+
+/* Type of the length out-parameters of crypto_sign / crypto_sign_open: most
+ * implementations use unsigned long long, ALTEQ uses uint64_t. */
+#ifndef HARNESS_SMLEN_T
+#define HARNESS_SMLEN_T unsigned long long
 #endif
 
 #ifndef CRYPTO_ALGNAME
@@ -62,11 +71,7 @@ int main(int argc, char **argv) {
     unsigned long long mlen = argc > 2 ? strtoull(argv[2], NULL, 10) : 32;
     if (iterations <= 0) return 2;
 
-#ifdef HARNESS_NIST_RNG
-    unsigned char entropy[48];
-    for (int i = 0; i < 48; i++) entropy[i] = (unsigned char)i;
-    randombytes_init(entropy, NULL, 256);
-#endif
+    harness_init();
 
     unsigned char *pk = malloc(CRYPTO_PUBLICKEYBYTES);
     unsigned char *sk = malloc(CRYPTO_SECRETKEYBYTES);
@@ -82,7 +87,7 @@ int main(int argc, char **argv) {
 
     for (int it = 0; it < iterations; it++) {
         for (unsigned long long i = 0; i < mlen; i++) m[i] = (unsigned char)(i + it);
-        unsigned long long smlen = 0, m2len = 0;
+        HARNESS_SMLEN_T smlen = 0, m2len = 0;
 
         double a = now_ms();
         if (crypto_sign_keypair(pk, sk) != 0) { fprintf(stderr, "keypair failed\n"); return 4; }

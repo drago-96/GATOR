@@ -14,31 +14,46 @@ machine as GATOR, for the comparison with the base scheme Σ_G in the paper
 
 ## Sources
 
-LESS and MEDS are git submodules; ALTEQ has no git repository and is unpacked
-from its submission package.
+| Scheme | Source | Version | Why this version |
+|---|---|---|---|
+| LESS | submodule `LESS` (github.com/less-sig/LESS) | tag `v2.0.0` | release matching the round-2 specification cited in the paper (LESS-252-192: t=192, w=36, s=2). The later `v2.1.x` ("CHES") code is faster. |
+| MEDS | submodule `MEDS` (github.com/MEDSpqc/meds) | tag `v1.1.0` | same date (2023-07-26) as the MEDS specification cited in the paper |
+| ALTEQ | `ALTEQ/`, unpacked, **not in git** | `ALTEQ_code_2024.03.05` | matches the cited specification (version 2024-03-05) |
 
 ```sh
 # from the repository root
-git submodule add https://github.com/less-sig/LESS native_signatures/LESS
-git submodule add https://github.com/MEDSpqc/meds native_signatures/MEDS
-git -C native_signatures/MEDS checkout v1.0.1   # MEDS round-1 spec v1.0.1 (MEDS-9923)
-# LESS: pin the tag matching the round-2 specification (LESS-252-192), to be confirmed.
+git submodule update --init native_signatures/LESS native_signatures/MEDS
+# ALTEQ: download and unpack into native_signatures/ALTEQ/
+curl -LO https://pqcalteq.github.io/ALTEQ_code_2024.03.05.zip
 ```
 
-ALTEQ: download the ALTEQ submission package (reference and AVX2-optimized
-implementations, spec version 2024-03-05) and unpack it into
-`native_signatures/ALTEQ/` (ignored by git, not committed). Record its URL and SHA-256 here:
+ALTEQ package:
+- URL: https://pqcalteq.github.io/ALTEQ_code_2024.03.05.zip
+- SHA-256 of the zip: _to be filled in_ (`shasum -a 256 ALTEQ_code_2024.03.05.zip`)
+- Digest of the unpacked tree (excluding `.DS_Store`):
+  `a8349eae1760a23dba0facf5aac895e62a059bf334a19c3781d05a20e05ca05e`, computed with
+  `cd ALTEQ && find . -type f ! -name .DS_Store | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256`
 
-- URL: _to be filled in_
-- SHA-256: _to be filled in_
+## Recipes
 
-## Parameter sets
+`python3 native_signatures/run_native_benchmarks.py --list` shows all recipes. Source lists and
+flags mirror the upstream build files; reference builds also use `-march=native`, like GATOR's
+native modules. Each scheme's RNG is seeded by a small header in `init/`.
 
-| Scheme | Parameter set | Notes |
+| Recipe | Parameter set | Architecture |
 |---|---|---|
-| LESS | LESS-252-192 | AVX2 implementation on x86, reference elsewhere |
-| MEDS | MEDS-9923 | reference implementation (also the optimized one, per the spec) |
-| ALTEQ | Balanced-I (`fe1`: n=13, r=84, K=22, C=7) | AVX2-optimized and reference |
+| `LESS-252-192-ref` | LESS-252-192 | any |
+| `LESS-252-192-avx2` | LESS-252-192 | x86-64 |
+| `LESS-252-192-neon` | LESS-252-192 | arm64 |
+| `MEDS-9923-ref` | MEDS-9923 (reference = optimized, per the spec) | any |
+| `ALTEQ-Balanced-I-avx2` | ALTEQ Balanced-I (`fe1`: n=13, r=84, K=22, C=7) | x86-64 |
+| `ALTEQ-Balanced-I-ref` | ALTEQ Balanced-I | any |
+
+Checked on an M1 Max: the four portable or arm64 recipes build, verify, and give the
+specification sizes (LESS pk 13,940 B with an average signature of about 2,289 B; MEDS 9,923 / 9,896 B;
+ALTEQ 8,040 / 15,928 B). The two x86-64 recipes were only cross-compiled (C files); their Keccak
+AVX2 assembly uses ELF directives and needs a Linux x86-64 machine. Run them there first with
+a few iterations.
 
 ## Running
 

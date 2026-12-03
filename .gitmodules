@@ -1,0 +1,6 @@
+[submodule "native_signatures/LESS"]
+	path = native_signatures/LESS
+	url = https://github.com/less-sig/LESS
+[submodule "native_signatures/MEDS"]
+	path = native_signatures/MEDS
+	url = https://github.com/MEDSpqc/meds
