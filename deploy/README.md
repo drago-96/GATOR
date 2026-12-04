@@ -13,7 +13,9 @@ schemes (Table 7). Everything is prepared and smoke-tested before the long runs 
 
 All results go to `deploy/results/<kind>_<time>_<host>/` (git-ignored), each with
 `machine.txt` (CPU, flags, SMT, governor, compilers, commits, ALTEQ digest),
-`summary.txt` (pass/fail and duration per step), and `logs/`.
+`summary.txt` (pass/fail and duration per step), and `logs/`. Build files go to the
+git-ignored `build/` instead (`build/native` for GATOR, `build/native_signatures`
+for the native schemes), so `deploy/results/` stays small (a few MB).
 
 ## Machine
 
@@ -41,8 +43,10 @@ tmux new -s bench
 ./deploy/run_native.sh
 ./deploy/run_gator.sh             # or e.g. --actions less,meds,alteq / --no-sweeps
 
-# 3. Copy the results back (from your machine):
-#   gcloud compute scp --recurse <vm>:~/GATOR/deploy/results ./deploy-results
+# 3. Copy the results back, from the repository root on your machine:
+gcloud compute scp --recurse <vm>:~/GATOR/deploy/results ./deploy/
+#   or, with plain SSH access (copies only new files, skips build folders of older runs):
+rsync -av --exclude build/ <user>@<vm-address>:GATOR/deploy/results/ ./deploy/results/
 ```
 
 `run_gator.sh` runs the tables first, then the sweeps, with LESS, MEDS, and ALTEQ
