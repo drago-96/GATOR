@@ -15,7 +15,9 @@ All results go to `deploy/results/<kind>_<time>_<host>/` (git-ignored), each wit
 `machine.txt` (CPU, flags, SMT, governor, compilers, commits, ALTEQ digest),
 `summary.txt` (pass/fail and duration per step), and `logs/`. Build files go to the
 git-ignored `build/` instead (`build/native` for GATOR, `build/native_signatures`
-for the native schemes), so `deploy/results/` stays small (a few MB).
+for the native schemes), so `deploy/results/` stays small (a few MB). Recorded paths (in
+`summary.txt`, logs, and generated `.tex` files) are relative to the repository root,
+with the home directory written as `~`, so results can be published as they are.
 
 ## Machine
 

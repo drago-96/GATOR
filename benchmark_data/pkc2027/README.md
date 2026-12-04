@@ -5,7 +5,8 @@ in this directory, made with the scripts in `deploy/` (see `deploy/README.md`) o
 machine: a Google Cloud `c4-standard-4` instance, Intel Xeon Platinum 8581C at 2.30 GHz,
 Ubuntu, gcc 15.2. Every timing ran single-threaded and pinned to one core. Each run
 directory holds `machine.txt` (CPU, flags, compilers, commits of this repository and of
-the submodules, ALTEQ digest), `summary.txt`, and `logs/`. Host names are shortened.
+the submodules, ALTEQ digest), `summary.txt`, and `logs/`. Host names are shortened, and
+the home directory is written as `~`.
 
 | Run | Commit | Contents |
 |---|---|---|

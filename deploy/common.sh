@@ -6,7 +6,34 @@ set -uo pipefail
 
 DEPLOY_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$DEPLOY_DIR/.." && pwd)"
-RESULTS_ROOT="${RESULTS_ROOT:-$DEPLOY_DIR/results}"
+
+# All scripts run from the repository root, and record paths relative to it (results
+# are published, and absolute paths contain the user's home directory).
+CALLER_PWD="$PWD"
+cd "$REPO_ROOT" || exit 1
+
+# repo_path PATH: PATH (absolute, or relative to the caller's directory) relative to
+# the repository root if it is inside the repository, otherwise absolute.
+repo_path() {
+  local p="$1"
+  case "$p" in /*) ;; *) p="$CALLER_PWD/$p" ;; esac
+  case "$p" in "$REPO_ROOT"/*) p="${p#"$REPO_ROOT"/}" ;; "$REPO_ROOT") p="." ;; esac
+  printf '%s\n' "$p"
+}
+
+# strip_paths: filter writing the repository root as a relative path and the home
+# directory as ~ (for logs: build tools and tracebacks print absolute paths).
+strip_paths() {
+  awk -v root="$REPO_ROOT" -v home="${HOME:-/nonexistent}" '
+    function repl(s, a, b,   i, out) {
+      out = ""
+      while (a != "" && (i = index(s, a)) > 0) { out = out substr(s, 1, i - 1) b; s = substr(s, i + length(a)) }
+      return out s
+    }
+    { print repl(repl(repl($0, root "/", ""), root, "."), home "/", "~/"); fflush() }'
+}
+
+RESULTS_ROOT="$(repo_path "${RESULTS_ROOT:-$DEPLOY_DIR/results}")"
 
 # Python: the deploy venv if it exists, otherwise python3 (override with PYTHON=...).
 if [ -z "${PYTHON:-}" ]; then
@@ -44,14 +71,15 @@ pin_prefix() {
   fi
 }
 
-# run_step NAME LOGFILE CMD...: runs CMD with output in LOGFILE and appends
-# "NAME  PASS/FAIL  seconds  LOGFILE" to $SUMMARY. Returns CMD's status.
+# run_step NAME LOGFILE CMD...: runs CMD with output (paths stripped, see strip_paths)
+# in LOGFILE and appends "NAME  PASS/FAIL  seconds  LOGFILE" to $SUMMARY. Returns
+# CMD's status (pipefail).
 run_step() {
   local name="$1" logfile="$2" start status rc
   shift 2
   start=$(date +%s)
   log "START $name"
-  "$@" >"$logfile" 2>&1
+  "$@" 2>&1 | strip_paths >"$logfile"
   rc=$?
   if [ $rc -eq 0 ]; then status=PASS; else status=FAIL; fi
   printf '%-44s %s %7ss  %s\n' "$name" "$status" "$(( $(date +%s) - start ))" "$logfile" | tee -a "$SUMMARY"
@@ -92,7 +120,7 @@ machine_info() {
     echo "--- toolchain"
     cc --version 2>&1 | head -1
     cmake --version 2>&1 | head -1
-    echo "python: $PYTHON ($("$PYTHON" --version 2>&1))"
+    echo "python: $(repo_path "$PYTHON") ($("$PYTHON" --version 2>&1))"
     "$PYTHON" -m pip list 2>/dev/null | grep -iE '^(pybind11|matplotlib|numpy) ' || true
     echo "--- sources"
     echo "repo_commit: $(git -C "$REPO_ROOT" rev-parse HEAD)"

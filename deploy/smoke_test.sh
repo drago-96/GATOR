@@ -20,6 +20,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 OUT="${OUT:-$RESULTS_ROOT/smoke_$(timestamp)_$(short_host)}"
+OUT="$(repo_path "$OUT")"
 mkdir -p "$OUT/logs"
 SUMMARY="$OUT/summary.txt"
 : >"$SUMMARY"

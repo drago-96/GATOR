@@ -37,6 +37,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 OUT="${OUT:-$RESULTS_ROOT/gator_$(timestamp)_$(short_host)}"
+OUT="$(repo_path "$OUT")"
 mkdir -p "$OUT/logs" "$OUT/tables" "$OUT/sweeps"
 SUMMARY="$OUT/summary.txt"
 : >"$SUMMARY"
