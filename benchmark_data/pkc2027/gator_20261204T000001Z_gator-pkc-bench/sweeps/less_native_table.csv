@@ -1,0 +1,15 @@
+row,s_1,s_2,s_4,s_8,s_16,s_32,s_64
+Public key size,13.6 KiB,27.2 KiB,54.4 KiB,108.9 KiB,217.7 KiB,435.4 KiB,870.8 KiB
+KeyGen time,207.7 us $\pm$ 4.6 us,416.4 us $\pm$ 6.8 us,824.2 us $\pm$ 10.1 us,1.6 ms $\pm$ 17.7 us,3.3 ms $\pm$ 40.9 us,6.6 ms $\pm$ 62.4 us,13.2 ms $\pm$ 136.2 us
+$N=2$,202.6 KiB / 93.9 ms,101.3 KiB / 47.5 ms,68.1 KiB / 33.1 ms,50.7 KiB / 27.0 ms,41.2 KiB / 25.4 ms,34.9 KiB / 28.1 ms,30.1 KiB / 38.6 ms
+$N=4$,103.3 KiB / 78.0 ms,69.4 KiB / 53.7 ms,51.7 KiB / 40.6 ms,42.0 KiB / 35.2 ms,35.6 KiB / 34.8 ms,30.7 KiB / 37.5 ms,25.9 KiB / 45.3 ms
+$N=8$,70.8 KiB / 96.0 ms,52.7 KiB / 73.8 ms,42.8 KiB / 59.8 ms,36.2 KiB / 53.9 ms,31.3 KiB / 48.7 ms,26.4 KiB / 51.8 ms,24.7 KiB / 63.3 ms
+$N=16$,53.7 KiB / 137.1 ms,43.6 KiB / 119.8 ms,36.9 KiB / 99.7 ms,31.9 KiB / 88.3 ms,26.9 KiB / 79.4 ms,25.2 KiB / 85.3 ms,21.8 KiB / 96.2 ms
+$N=32$,44.4 KiB / 226.9 ms,37.6 KiB / 196.1 ms,32.5 KiB / 168.4 ms,27.4 KiB / 152.8 ms,25.7 KiB / 135.0 ms,22.3 KiB / 133.0 ms,20.5 KiB / 159.7 ms
+$N=64$,38.3 KiB / 386.9 ms,33.1 KiB / 344.5 ms,27.9 KiB / 277.9 ms,26.1 KiB / 276.1 ms,22.7 KiB / 256.6 ms,20.9 KiB / 293.0 ms,19.2 KiB / 288.5 ms
+$N=128$,33.7 KiB / 659.7 ms,28.4 KiB / 566.1 ms,26.6 KiB / 526.1 ms,23.1 KiB / 494.6 ms,21.3 KiB / 468.4 ms,19.5 KiB / 500.0 ms,17.8 KiB / 508.2 ms
+$N=256$,28.9 KiB / 1.158 s,27.1 KiB / 1.072 s,23.5 KiB / 925.0 ms,21.7 KiB / 867.4 ms,19.9 KiB / 893.4 ms,18.1 KiB / 897.0 ms,18.1 KiB / 879.8 ms
+$N=512$,27.5 KiB / 2.256 s,23.9 KiB / 1.833 s,22.0 KiB / 1.823 s,20.2 KiB / 1.677 s,18.4 KiB / 1.593 s,18.4 KiB / 1.585 s,16.5 KiB / 1.612 s
+$N=1024$,24.3 KiB / 3.942 s,22.4 KiB / 3.675 s,20.6 KiB / 3.877 s,18.7 KiB / 3.430 s,18.7 KiB / 3.221 s,16.8 KiB / 3.080 s,15.0 KiB / 3.476 s
+$N=2048$,22.8 KiB / 8.039 s,20.9 KiB / 7.870 s,19.0 KiB / 6.225 s,19.0 KiB / 6.538 s,17.1 KiB / 6.087 s,15.2 KiB / 5.913 s,15.2 KiB / 6.723 s
+$N=4096$,21.2 KiB / 13.615 s,19.3 KiB / 12.779 s,19.3 KiB / 13.322 s,17.4 KiB / 12.315 s,15.5 KiB / 12.629 s,15.5 KiB / 14.544 s,15.5 KiB / 14.147 s

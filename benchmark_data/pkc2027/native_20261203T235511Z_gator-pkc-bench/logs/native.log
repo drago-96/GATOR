@@ -1,0 +1,9 @@
+LESS-252-192-ref: sign 154.857 ms (median), verify 120.914 ms, sig 2294 B (max 2609), pk 13940 B
+LESS-252-192-avx2: sign 74.901 ms (median), verify 71.074 ms, sig 2294 B (max 2609), pk 13940 B
+LESS-252-192-neon: skipped (needs arm64/aarch64, this is x86_64)
+MEDS-9923-ref: sign 150.278 ms (median), verify 150.048 ms, sig 9896 B (max 9896), pk 9923 B
+ALTEQ-Balanced-I-avx2: sign 0.992 ms (median), verify 0.771 ms, sig 15928 B (max 15928), pk 8040 B
+ALTEQ-Balanced-I-ref: sign 9.214 ms (median), verify 7.812 ms, sig 15928 B (max 15928), pk 8040 B
+CSI-FiSh-d1-t56-k16: sign 2489.309 ms (median), verify 2485.635 ms, sig 1880 B (max 1880), pk 128 B
+CSI-FiSh-d6-t16-k16: sign 723.350 ms (median), verify 723.669 ms, sig 560 B (max 560), pk 4096 B
+Results appended to ~/GATOR/deploy/results/native_20261203T235511Z_gator-pkc-bench/native_results.csv

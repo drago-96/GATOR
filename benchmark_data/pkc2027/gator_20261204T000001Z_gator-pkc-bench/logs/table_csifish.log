@@ -1,0 +1,23 @@
+[csifish] s=1 N=8 R=43: running 20 trial(s)
+[csifish] s=1 done: pSign=18.158s, sign=17.300s, pSig=10.1 KiB
+[csifish] s=2 N=8 R=32: running 20 trial(s)
+[csifish] s=2 done: pSign=13.941s, sign=12.919s, pSig=7.5 KiB
+[csifish] s=4 N=8 R=26: running 20 trial(s)
+[csifish] s=4 done: pSign=11.668s, sign=10.611s, pSig=6.1 KiB
+[csifish] s=8 N=32 R=16: running 20 trial(s)
+[csifish] s=8 done: pSign=28.163s, sign=23.918s, pSig=4.8 KiB
+[csifish] s=16 N=16 R=16: running 20 trial(s)
+[csifish] s=16 done: pSign=14.811s, sign=12.830s, pSig=4.3 KiB
+[csifish] s=32 N=2 R=22: running 20 trial(s)
+[csifish] s=32 done: pSign=4.555s, sign=4.370s, pSig=3.8 KiB
+[csifish] s=64 N=2 R=19: running 20 trial(s)
+[csifish] s=64 done: pSign=5.676s, sign=5.390s, pSig=3.3 KiB
+[csifish] s=128 N=2 R=16: running 20 trial(s)
+[csifish] s=128 done: pSign=8.092s, sign=7.838s, pSig=2.8 KiB
+[csifish] s=256 N=2 R=15: running 20 trial(s)
+[csifish] s=256 done: pSign=13.637s, sign=13.417s, pSig=2.6 KiB
+[csifish] s=512 N=2 R=13: running 20 trial(s)
+[csifish] s=512 done: pSign=24.780s, sign=24.580s, pSig=2.3 KiB
+[csifish] s=1024 N=2 R=12: running 20 trial(s)
+[csifish] s=1024 done: pSign=47.431s, sign=47.253s, pSig=2.1 KiB
+Wrote ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/tables/csifish_standard_full.csv

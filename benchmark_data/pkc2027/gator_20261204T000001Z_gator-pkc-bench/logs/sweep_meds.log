@@ -1,0 +1,124 @@
+Running meds: micro=100/100 trials, sweep=10 trials, max_n=full, max_s=full
+  [meds] action timing s=1 done: mean=84.5 us, std=3.3 us
+  [meds] action timing s=2 done: mean=85.5 us, std=9.6 us
+  [meds] action timing s=4 done: mean=84.2 us, std=1.9 us
+  [meds] action timing s=8 done: mean=84.3 us, std=2.2 us
+  [meds] action timing s=16 done: mean=84.2 us, std=2.1 us
+  [meds] action timing s=32 done: mean=84.1 us, std=2.0 us
+  [meds] action timing s=64 done: mean=84.2 us, std=2.3 us
+  [meds] keygen s=1 done: pk=5.4 KiB, mean=96.2 us, std=2.7 us
+  [meds] keygen s=2 done: pk=10.7 KiB, mean=191.8 us, std=3.0 us
+  [meds] keygen s=4 done: pk=21.5 KiB, mean=382.2 us, std=3.8 us
+  [meds] keygen s=8 done: pk=43.0 KiB, mean=762.9 us, std=4.9 us
+  [meds] keygen s=16 done: pk=85.9 KiB, mean=1.5 ms, std=5.2 us
+  [meds] keygen s=32 done: pk=171.8 KiB, mean=3.1 ms, std=11.6 us
+  [meds] keygen s=64 done: pk=343.5 KiB, mean=6.1 ms, std=18.9 us
+  [meds] presign N=2 s=1 done: size=160.6 KiB, mean=45.9 ms, std=426.8 us
+  [meds] presign N=2 s=2 done: size=80.3 KiB, mean=23.6 ms, std=765.3 us
+  [meds] presign N=2 s=4 done: size=54.0 KiB, mean=16.1 ms, std=340.5 us
+  [meds] presign N=2 s=8 done: size=40.2 KiB, mean=12.7 ms, std=639.4 us
+  [meds] presign N=2 s=16 done: size=32.7 KiB, mean=11.3 ms, std=564.2 us
+  [meds] presign N=2 s=32 done: size=27.6 KiB, mean=11.6 ms, std=828.5 us
+  [meds] presign N=2 s=64 done: size=23.9 KiB, mean=13.4 ms, std=1.1 ms
+  [meds] presign N=4 s=1 done: size=82.3 KiB, mean=39.8 ms, std=1.9 ms
+  [meds] presign N=4 s=2 done: size=55.3 KiB, mean=26.6 ms, std=813.4 us
+  [meds] presign N=4 s=4 done: size=41.2 KiB, mean=20.2 ms, std=565.3 us
+  [meds] presign N=4 s=8 done: size=33.5 KiB, mean=17.5 ms, std=1.2 ms
+  [meds] presign N=4 s=16 done: size=28.3 KiB, mean=16.1 ms, std=1.4 ms
+  [meds] presign N=4 s=32 done: size=24.5 KiB, mean=15.4 ms, std=1.3 ms
+  [meds] presign N=4 s=64 done: size=20.6 KiB, mean=16.4 ms, std=929.0 us
+  [meds] presign N=8 s=1 done: size=56.7 KiB, mean=48.7 ms, std=1.6 ms
+  [meds] presign N=8 s=2 done: size=42.2 KiB, mean=36.1 ms, std=1.0 ms
+  [meds] presign N=8 s=4 done: size=34.3 KiB, mean=30.6 ms, std=2.2 ms
+  [meds] presign N=8 s=8 done: size=29.0 KiB, mean=26.8 ms, std=2.2 ms
+  [meds] presign N=8 s=16 done: size=25.1 KiB, mean=24.3 ms, std=1.8 ms
+  [meds] presign N=8 s=32 done: size=21.1 KiB, mean=21.9 ms, std=1.2 ms
+  [meds] presign N=8 s=64 done: size=19.8 KiB, mean=26.1 ms, std=4.9 ms
+  [meds] presign N=16 s=1 done: size=43.2 KiB, mean=72.2 ms, std=7.4 ms
+  [meds] presign N=16 s=2 done: size=35.1 KiB, mean=58.1 ms, std=3.8 ms
+  [meds] presign N=16 s=4 done: size=29.7 KiB, mean=50.9 ms, std=4.6 ms
+  [meds] presign N=16 s=8 done: size=25.7 KiB, mean=43.1 ms, std=2.3 ms
+  [meds] presign N=16 s=16 done: size=21.6 KiB, mean=37.5 ms, std=2.2 ms
+  [meds] presign N=16 s=32 done: size=20.3 KiB, mean=38.5 ms, std=5.4 ms
+  [meds] presign N=16 s=64 done: size=17.6 KiB, mean=42.2 ms, std=5.2 ms
+  [meds] presign N=32 s=1 done: size=35.9 KiB, mean=110.4 ms, std=5.1 ms
+  [meds] presign N=32 s=2 done: size=30.4 KiB, mean=96.8 ms, std=6.7 ms
+  [meds] presign N=32 s=4 done: size=26.3 KiB, mean=86.1 ms, std=6.6 ms
+  [meds] presign N=32 s=8 done: size=22.1 KiB, mean=73.2 ms, std=4.4 ms
+  [meds] presign N=32 s=16 done: size=20.7 KiB, mean=70.9 ms, std=9.6 ms
+  [meds] presign N=32 s=32 done: size=18.0 KiB, mean=60.3 ms, std=4.1 ms
+  [meds] presign N=32 s=64 done: size=16.6 KiB, mean=65.6 ms, std=9.6 ms
+  [meds] presign N=64 s=1 done: size=31.1 KiB, mean=184.7 ms, std=6.2 ms
+  [meds] presign N=64 s=2 done: size=26.9 KiB, mean=167.1 ms, std=10.8 ms
+  [meds] presign N=64 s=4 done: size=22.6 KiB, mean=143.0 ms, std=16.9 ms
+  [meds] presign N=64 s=8 done: size=21.2 KiB, mean=136.6 ms, std=13.7 ms
+  [meds] presign N=64 s=16 done: size=18.4 KiB, mean=129.6 ms, std=18.9 ms
+  [meds] presign N=64 s=32 done: size=17.0 KiB, mean=121.4 ms, std=19.1 ms
+  [meds] presign N=64 s=64 done: size=15.6 KiB, mean=113.8 ms, std=19.7 ms
+  [meds] presign N=128 s=1 done: size=27.4 KiB, mean=328.7 ms, std=22.0 ms
+  [meds] presign N=128 s=2 done: size=23.1 KiB, mean=280.0 ms, std=21.4 ms
+  [meds] presign N=128 s=4 done: size=21.7 KiB, mean=277.2 ms, std=24.3 ms
+  [meds] presign N=128 s=8 done: size=18.8 KiB, mean=252.3 ms, std=43.9 ms
+  [meds] presign N=128 s=16 done: size=17.4 KiB, mean=242.7 ms, std=68.7 ms
+  [meds] presign N=128 s=32 done: size=15.9 KiB, mean=208.7 ms, std=28.1 ms
+  [meds] presign N=128 s=64 done: size=14.5 KiB, mean=207.6 ms, std=53.8 ms
+  [meds] presign N=256 s=1 done: size=23.6 KiB, mean=552.2 ms, std=28.1 ms
+  [meds] presign N=256 s=2 done: size=22.1 KiB, mean=523.8 ms, std=30.0 ms
+  [meds] presign N=256 s=4 done: size=19.2 KiB, mean=487.3 ms, std=58.4 ms
+  [meds] presign N=256 s=8 done: size=17.7 KiB, mean=463.3 ms, std=117.2 ms
+  [meds] presign N=256 s=16 done: size=16.3 KiB, mean=419.4 ms, std=54.8 ms
+  [meds] presign N=256 s=32 done: size=14.8 KiB, mean=418.6 ms, std=109.9 ms
+  [meds] presign N=256 s=64 done: size=14.8 KiB, mean=436.8 ms, std=92.0 ms
+  [meds] presign N=512 s=1 done: size=22.6 KiB, mean=1.165 s, std=151.3 ms
+  [meds] presign N=512 s=2 done: size=19.6 KiB, mean=939.0 ms, std=83.9 ms
+  [meds] presign N=512 s=4 done: size=18.1 KiB, mean=878.6 ms, std=101.6 ms
+  [meds] presign N=512 s=8 done: size=16.6 KiB, mean=893.2 ms, std=231.1 ms
+  [meds] presign N=512 s=16 done: size=15.1 KiB, mean=778.5 ms, std=100.2 ms
+  [meds] presign N=512 s=32 done: size=15.1 KiB, mean=801.0 ms, std=114.0 ms
+  [meds] presign N=512 s=64 done: size=13.6 KiB, mean=828.9 ms, std=303.4 ms
+  [meds] presign N=1024 s=1 done: size=20.0 KiB, mean=1.961 s, std=245.7 ms
+  [meds] presign N=1024 s=2 done: size=18.5 KiB, mean=1.807 s, std=304.9 ms
+  [meds] presign N=1024 s=4 done: size=16.9 KiB, mean=1.661 s, std=177.5 ms
+  [meds] presign N=1024 s=8 done: size=15.4 KiB, mean=1.494 s, std=129.4 ms
+  [meds] presign N=1024 s=16 done: size=15.4 KiB, mean=1.687 s, std=325.1 ms
+  [meds] presign N=1024 s=32 done: size=13.9 KiB, mean=1.541 s, std=454.9 ms
+  [meds] presign N=1024 s=64 done: size=12.3 KiB, mean=1.606 s, std=423.9 ms
+  [meds] presign N=2048 s=1 done: size=18.9 KiB, mean=3.539 s, std=329.7 ms
+  [meds] presign N=2048 s=2 done: size=17.3 KiB, mean=3.240 s, std=219.7 ms
+  [meds] presign N=2048 s=4 done: size=15.7 KiB, mean=3.332 s, std=573.1 ms
+  [meds] presign N=2048 s=8 done: size=15.7 KiB, mean=3.051 s, std=379.1 ms
+  [meds] presign N=2048 s=16 done: size=14.2 KiB, mean=2.914 s, std=431.2 ms
+  [meds] presign N=2048 s=32 done: size=12.6 KiB, mean=2.831 s, std=528.8 ms
+  [meds] presign N=2048 s=64 done: size=12.6 KiB, mean=2.904 s, std=647.5 ms
+  [meds] presign N=4096 s=1 done: size=17.6 KiB, mean=7.485 s, std=1.346 s
+  [meds] presign N=4096 s=2 done: size=16.0 KiB, mean=6.390 s, std=1.522 s
+  [meds] presign N=4096 s=4 done: size=16.0 KiB, mean=6.024 s, std=517.9 ms
+  [meds] presign N=4096 s=8 done: size=14.4 KiB, mean=5.728 s, std=800.5 ms
+  [meds] presign N=4096 s=16 done: size=12.8 KiB, mean=5.192 s, std=1.187 s
+  [meds] presign N=4096 s=32 done: size=12.8 KiB, mean=4.833 s, std=199.9 ms
+  [meds] presign N=4096 s=64 done: size=12.8 KiB, mean=5.639 s, std=1.246 s
+  [meds] presign N=8192 s=1 done: size=16.3 KiB, mean=12.641 s, std=1.648 s
+  [meds] presign N=8192 s=2 done: size=16.3 KiB, mean=14.090 s, std=2.046 s
+  [meds] presign N=8192 s=4 done: size=14.7 KiB, mean=11.105 s, std=1.381 s
+  [meds] presign N=8192 s=8 done: size=13.1 KiB, mean=10.318 s, std=1.498 s
+  [meds] presign N=8192 s=16 done: size=13.1 KiB, mean=9.811 s, std=780.9 ms
+  [meds] presign N=8192 s=32 done: size=13.1 KiB, mean=11.498 s, std=2.429 s
+  [meds] presign N=8192 s=64 done: size=11.5 KiB, mean=10.229 s, std=2.012 s
+  [meds] presign N=16384 s=1 done: size=16.7 KiB, mean=28.240 s, std=7.834 s
+  [meds] presign N=16384 s=2 done: size=15.0 KiB, mean=23.708 s, std=4.889 s
+  [meds] presign N=16384 s=4 done: size=13.3 KiB, mean=20.484 s, std=2.835 s
+  [meds] presign N=16384 s=8 done: size=13.3 KiB, mean=23.224 s, std=6.715 s
+  [meds] presign N=16384 s=16 done: size=13.3 KiB, mean=23.751 s, std=5.504 s
+  [meds] presign N=16384 s=32 done: size=11.7 KiB, mean=19.482 s, std=3.220 s
+  [meds] presign N=16384 s=64 done: size=11.7 KiB, mean=23.516 s, std=8.123 s
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/meds_native_action.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/meds_native_keygen.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/meds_native_presign_sweep.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/meds_native_table.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/meds_native_table.tex
+Wrote:
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/meds_native_action.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/meds_native_keygen.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/meds_native_presign_sweep.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/meds_native_table.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/meds_native_table.tex

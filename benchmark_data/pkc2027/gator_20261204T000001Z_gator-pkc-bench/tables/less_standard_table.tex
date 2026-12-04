@@ -1,0 +1,26 @@
+% Requires \usepackage{booktabs,pgfplotstable}.
+\pgfplotstableread[col sep=comma]{~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/tables/less_standard_table.csv}\lessStandardFullTable
+\pgfplotstabletypeset[
+  string type,
+  every head row/.style={before row=\toprule, after row=\midrule},
+  every last row/.style={after row=\bottomrule},
+  columns={s,N,R,sk,pk,pSig,Sig,KeyGen,pSign,pVer,Adapt,Ext,Sign,Ver,Ovh},
+  columns/s/.style={column name={$s$}, column type={c}},
+  columns/N/.style={column name={$N$}, column type={c}},
+  columns/R/.style={column name={$r$}, column type={c|}},
+  columns/sk/.style={column name={sk}, column type={c}},
+  columns/pk/.style={column name={pk}, column type={c}},
+  columns/pSig/.style={column name={pSig}, column type={c}},
+  columns/Sig/.style={column name={Sig}, column type={c|}},
+  columns/KeyGen/.style={column name={KGen}, column type={c}},
+  columns/pSign/.style={column name={pSign}, column type={c}},
+  columns/pVer/.style={column name={pVer}, column type={c}},
+  columns/Adapt/.style={column name={Adapt}, column type={c}},
+  columns/Ext/.style={column name={Ext}, column type={c}},
+  columns/Sign/.style={column name={Sign}, column type={c}},
+  columns/Ver/.style={column name={Ver}, column type={c}},
+  columns/Ovh/.style={column name={Ovh.}, column type={|c}},
+]\lessStandardFullTable
+
+% Sizes are in KiB; times are in ms; Ovh. is the pSign overhead over Sign in %.
+% less: formatted from less_standard_full.csv.

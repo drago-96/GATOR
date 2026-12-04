@@ -1,0 +1,14 @@
+build native modules                         PASS       1s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/build.log
+table: less                                  PASS     395s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/table_less.log
+table format: less                           PASS       0s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/table_format_less.log
+table: meds                                  PASS     366s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/table_meds.log
+table format: meds                           PASS       0s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/table_format_meds.log
+table: alteq                                 FAIL     314s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/table_alteq.log
+table: csifish                               PASS   14657s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/table_csifish.log
+table format: csifish                        PASS       0s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/table_format_csifish.log
+sweep: less                                  PASS    1946s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/sweep_less.log
+sweep: meds                                  PASS    3313s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/sweep_meds.log
+sweep: alteq                                 PASS    1949s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/sweep_alteq.log
+sweep: csifish                               PASS    8382s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/sweep_csifish.log
+plot (Fig. 7, pdf)                           PASS       1s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/plot_pdf.log
+plot (Fig. 7, png)                           PASS       1s  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/logs/plot_png.log

@@ -1,0 +1,110 @@
+cmake -S . -B build/native -DPYBIND11_FINDPYTHON=ON -DPython_EXECUTABLE=~/GATOR/deploy/.venv/bin/python -DCMAKE_C_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DCMAKE_CXX_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DMEDS_PARAM=MEDS9923 -DCSIDH_BITS=512 -DCSIDH_USE_ASM=auto -DLESS_CATEGORY=252 -DLESS_TARGET=192 -DLESS_IMPLEMENTATION=auto -DALTEQ_API=lp1 -DALTEQ_SINGLE_ACTION_LANES=1 -DCMAKE_BUILD_TYPE=Release -Dpybind11_DIR=~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/share/cmake/pybind11
+-- Found pybind11: ~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/include (found version "3.1.0")
+-- LESS parameters: CATEGORY=252, TARGET=192
+-- LESS implementation: AVX2
+-- ALTEQ parameter set: lp1
+-- alteq_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- CSIDH arithmetic: optimized assembly (~/GATOR/native_signatures/CSI-FiSh/implementation/p512/uint.s, ~/GATOR/native_signatures/CSI-FiSh/implementation/p512/fp.s)
+-- meds_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: ~/GATOR/build/native
+cmake --build build/native --target pprf_native
+gmake[1]: Entering directory '~/GATOR/build/native'
+[ 60%] Built target pprf_core
+[100%] Built target pprf_native
+gmake[1]: Leaving directory '~/GATOR/build/native'
+cmake -S . -B build/native -DPYBIND11_FINDPYTHON=ON -DPython_EXECUTABLE=~/GATOR/deploy/.venv/bin/python -DCMAKE_C_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DCMAKE_CXX_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DMEDS_PARAM=MEDS9923 -DCSIDH_BITS=512 -DCSIDH_USE_ASM=auto -DLESS_CATEGORY=252 -DLESS_TARGET=192 -DLESS_IMPLEMENTATION=auto -DALTEQ_API=lp1 -DALTEQ_SINGLE_ACTION_LANES=1 -DCMAKE_BUILD_TYPE=Release -Dpybind11_DIR=~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/share/cmake/pybind11
+-- Found pybind11: ~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/include (found version "3.1.0")
+-- LESS parameters: CATEGORY=252, TARGET=192
+-- LESS implementation: AVX2
+-- ALTEQ parameter set: lp1
+-- alteq_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- CSIDH arithmetic: optimized assembly (~/GATOR/native_signatures/CSI-FiSh/implementation/p512/uint.s, ~/GATOR/native_signatures/CSI-FiSh/implementation/p512/fp.s)
+-- meds_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: ~/GATOR/build/native
+cmake --build build/native --target adaptor_signature_c
+gmake[1]: Entering directory '~/GATOR/build/native'
+[ 18%] Built target csidh_core
+[ 23%] Built target pprf_core
+[ 34%] Built target adaptor_signature_c_csidh
+[ 43%] Built target adaptor_signature_c_zpstar
+[ 56%] Built target less_core
+[ 65%] Built target adaptor_signature_c_less
+[ 67%] Built target generate_meds_params
+[ 74%] Built target meds_core
+[ 83%] Built target adaptor_signature_c_meds
+[ 85%] Built target generate_alteq_api
+[ 90%] Built target alteq_core
+[100%] Built target adaptor_signature_c_alteq
+[100%] Built target adaptor_signature_c
+gmake[1]: Leaving directory '~/GATOR/build/native'
+rm -f AdaptorSignatureC/adaptor_signature_c.*.so
+cmake -S . -B build/native -DPYBIND11_FINDPYTHON=ON -DPython_EXECUTABLE=~/GATOR/deploy/.venv/bin/python -DCMAKE_C_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DCMAKE_CXX_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DMEDS_PARAM=MEDS9923 -DCSIDH_BITS=512 -DCSIDH_USE_ASM=auto -DLESS_CATEGORY=252 -DLESS_TARGET=192 -DLESS_IMPLEMENTATION=auto -DALTEQ_API=lp1 -DALTEQ_SINGLE_ACTION_LANES=1 -DCMAKE_BUILD_TYPE=Release -Dpybind11_DIR=~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/share/cmake/pybind11
+-- Found pybind11: ~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/include (found version "3.1.0")
+-- LESS parameters: CATEGORY=252, TARGET=192
+-- LESS implementation: AVX2
+-- ALTEQ parameter set: lp1
+-- alteq_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- CSIDH arithmetic: optimized assembly (~/GATOR/native_signatures/CSI-FiSh/implementation/p512/uint.s, ~/GATOR/native_signatures/CSI-FiSh/implementation/p512/fp.s)
+-- meds_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: ~/GATOR/build/native
+cmake --build build/native --target csidh_py
+gmake[1]: Entering directory '~/GATOR/build/native'
+[ 71%] Built target csidh_core
+[100%] Built target csidh_py
+gmake[1]: Leaving directory '~/GATOR/build/native'
+cmake -S . -B build/native -DPYBIND11_FINDPYTHON=ON -DPython_EXECUTABLE=~/GATOR/deploy/.venv/bin/python -DCMAKE_C_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DCMAKE_CXX_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DMEDS_PARAM=MEDS9923 -DCSIDH_BITS=512 -DCSIDH_USE_ASM=auto -DLESS_CATEGORY=252 -DLESS_TARGET=192 -DLESS_IMPLEMENTATION=auto -DALTEQ_API=lp1 -DALTEQ_SINGLE_ACTION_LANES=1 -DCMAKE_BUILD_TYPE=Release -Dpybind11_DIR=~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/share/cmake/pybind11
+-- Found pybind11: ~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/include (found version "3.1.0")
+-- LESS parameters: CATEGORY=252, TARGET=192
+-- LESS implementation: AVX2
+-- ALTEQ parameter set: lp1
+-- alteq_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- CSIDH arithmetic: optimized assembly (~/GATOR/native_signatures/CSI-FiSh/implementation/p512/uint.s, ~/GATOR/native_signatures/CSI-FiSh/implementation/p512/fp.s)
+-- meds_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: ~/GATOR/build/native
+cmake --build build/native --target meds_action_py
+gmake[1]: Entering directory '~/GATOR/build/native'
+[ 12%] Built target generate_meds_params
+[ 62%] Built target meds_core
+[100%] Built target meds_action_py
+gmake[1]: Leaving directory '~/GATOR/build/native'
+cmake -S . -B build/native -DPYBIND11_FINDPYTHON=ON -DPython_EXECUTABLE=~/GATOR/deploy/.venv/bin/python -DCMAKE_C_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DCMAKE_CXX_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DMEDS_PARAM=MEDS9923 -DCSIDH_BITS=512 -DCSIDH_USE_ASM=auto -DLESS_CATEGORY=252 -DLESS_TARGET=192 -DLESS_IMPLEMENTATION=auto -DALTEQ_API=lp1 -DALTEQ_SINGLE_ACTION_LANES=1 -DCMAKE_BUILD_TYPE=Release -Dpybind11_DIR=~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/share/cmake/pybind11
+-- Found pybind11: ~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/include (found version "3.1.0")
+-- LESS parameters: CATEGORY=252, TARGET=192
+-- LESS implementation: AVX2
+-- ALTEQ parameter set: lp1
+-- alteq_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- CSIDH arithmetic: optimized assembly (~/GATOR/native_signatures/CSI-FiSh/implementation/p512/uint.s, ~/GATOR/native_signatures/CSI-FiSh/implementation/p512/fp.s)
+-- meds_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: ~/GATOR/build/native
+cmake --build build/native --target less_action_py
+gmake[1]: Entering directory '~/GATOR/build/native'
+[ 70%] Built target less_core
+[100%] Built target less_action_py
+gmake[1]: Leaving directory '~/GATOR/build/native'
+cmake -S . -B build/native -DPYBIND11_FINDPYTHON=ON -DPython_EXECUTABLE=~/GATOR/deploy/.venv/bin/python -DCMAKE_C_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DCMAKE_CXX_FLAGS="-O3 -march=native -mtune=native -funroll-loops -ftree-vectorize" -DMEDS_PARAM=MEDS9923 -DCSIDH_BITS=512 -DCSIDH_USE_ASM=auto -DLESS_CATEGORY=252 -DLESS_TARGET=192 -DLESS_IMPLEMENTATION=auto -DALTEQ_API=lp1 -DALTEQ_SINGLE_ACTION_LANES=1 -DCMAKE_BUILD_TYPE=Release -Dpybind11_DIR=~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/share/cmake/pybind11
+-- Found pybind11: ~/GATOR/deploy/.venv/lib/python3.14/site-packages/pybind11/include (found version "3.1.0")
+-- LESS parameters: CATEGORY=252, TARGET=192
+-- LESS implementation: AVX2
+-- ALTEQ parameter set: lp1
+-- alteq_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- CSIDH arithmetic: optimized assembly (~/GATOR/native_signatures/CSI-FiSh/implementation/p512/uint.s, ~/GATOR/native_signatures/CSI-FiSh/implementation/p512/fp.s)
+-- meds_core optimization flags: -O3 -march=native -mtune=native -funroll-loops -ftree-vectorize
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: ~/GATOR/build/native
+cmake --build build/native --target alteq_action_py
+gmake[1]: Entering directory '~/GATOR/build/native'
+[ 14%] Built target generate_alteq_api
+[ 57%] Built target alteq_core
+[100%] Built target alteq_action_py
+gmake[1]: Leaving directory '~/GATOR/build/native'

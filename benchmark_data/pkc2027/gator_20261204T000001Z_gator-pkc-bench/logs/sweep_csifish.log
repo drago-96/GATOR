@@ -1,0 +1,75 @@
+Running csifish: micro=100/100 trials, sweep=5 trials, max_n=full, max_s=full
+  [csifish] action timing s=1 done: mean=44.8 ms, std=3.0 ms
+  [csifish] action timing s=2 done: mean=44.7 ms, std=3.2 ms
+  [csifish] action timing s=4 done: mean=44.8 ms, std=2.9 ms
+  [csifish] action timing s=8 done: mean=45.2 ms, std=3.3 ms
+  [csifish] action timing s=16 done: mean=44.2 ms, std=3.0 ms
+  [csifish] action timing s=32 done: mean=44.8 ms, std=3.4 ms
+  [csifish] action timing s=64 done: mean=45.3 ms, std=2.9 ms
+  [csifish] keygen s=1 done: pk=0.1 KiB, mean=44.5 ms, std=2.7 ms
+  [csifish] keygen s=2 done: pk=0.2 KiB, mean=89.3 ms, std=3.6 ms
+  [csifish] keygen s=4 done: pk=0.3 KiB, mean=178.3 ms, std=5.2 ms
+  [csifish] keygen s=8 done: pk=0.6 KiB, mean=356.8 ms, std=8.7 ms
+  [csifish] keygen s=16 done: pk=1.1 KiB, mean=716.0 ms, std=11.4 ms
+  [csifish] keygen s=32 done: pk=2.3 KiB, mean=1.427 s, std=17.1 ms
+  [csifish] keygen s=64 done: pk=4.5 KiB, mean=2.859 s, std=20.6 ms
+  [csifish] presign N=2 s=1 done: size=21.8 KiB, mean=17.386 s, std=110.9 ms
+  [csifish] presign N=2 s=2 done: size=10.9 KiB, mean=8.968 s, std=134.6 ms
+  [csifish] presign N=2 s=4 done: size=7.4 KiB, mean=6.100 s, std=117.6 ms
+  [csifish] presign N=2 s=8 done: size=5.5 KiB, mean=5.191 s, std=526.3 ms
+  [csifish] presign N=2 s=16 done: size=4.5 KiB, mean=4.374 s, std=125.8 ms
+  [csifish] presign N=2 s=32 done: size=3.8 KiB, mean=4.553 s, std=112.0 ms
+  [csifish] presign N=2 s=64 done: size=3.3 KiB, mean=5.544 s, std=41.1 ms
+  [csifish] presign N=4 s=1 done: size=12.9 KiB, mean=14.883 s, std=370.8 ms
+  [csifish] presign N=4 s=2 done: size=8.7 KiB, mean=10.380 s, std=784.1 ms
+  [csifish] presign N=4 s=4 done: size=6.5 KiB, mean=7.712 s, std=234.8 ms
+  [csifish] presign N=4 s=8 done: size=5.3 KiB, mean=6.554 s, std=405.1 ms
+  [csifish] presign N=4 s=16 done: size=4.5 KiB, mean=6.016 s, std=260.9 ms
+  [csifish] presign N=4 s=32 done: size=3.9 KiB, mean=6.124 s, std=402.3 ms
+  [csifish] presign N=4 s=64 done: size=3.3 KiB, mean=6.835 s, std=204.1 ms
+  [csifish] presign N=8 s=1 done: size=10.1 KiB, mean=18.027 s, std=710.8 ms
+  [csifish] presign N=8 s=2 done: size=7.5 KiB, mean=13.497 s, std=362.5 ms
+  [csifish] presign N=8 s=4 done: size=6.1 KiB, mean=11.027 s, std=25.4 ms
+  [csifish] presign N=8 s=8 done: size=5.2 KiB, mean=10.373 s, std=797.7 ms
+  [csifish] presign N=8 s=16 done: size=4.5 KiB, mean=9.534 s, std=568.8 ms
+  [csifish] presign N=8 s=32 done: size=3.8 KiB, mean=8.388 s, std=334.7 ms
+  [csifish] presign N=8 s=64 done: size=3.5 KiB, mean=9.755 s, std=1.058 s
+  [csifish] presign N=16 s=1 done: size=8.5 KiB, mean=25.648 s, std=1.387 s
+  [csifish] presign N=16 s=2 done: size=6.9 KiB, mean=21.207 s, std=880.5 ms
+  [csifish] presign N=16 s=4 done: size=5.9 KiB, mean=18.551 s, std=2.111 s
+  [csifish] presign N=16 s=8 done: size=5.1 KiB, mean=17.071 s, std=1.502 s
+  [csifish] presign N=16 s=16 done: size=4.3 KiB, mean=14.880 s, std=1.337 s
+  [csifish] presign N=16 s=32 done: size=4.0 KiB, mean=14.826 s, std=1.643 s
+  [csifish] presign N=16 s=64 done: size=3.5 KiB, mean=14.137 s, std=1.293 s
+  [csifish] presign N=32 s=1 done: size=7.7 KiB, mean=39.893 s, std=81.1 ms
+  [csifish] presign N=32 s=2 done: size=6.5 KiB, mean=37.548 s, std=2.387 s
+  [csifish] presign N=32 s=4 done: size=5.7 KiB, mean=32.599 s, std=4.137 s
+  [csifish] presign N=32 s=8 done: size=4.8 KiB, mean=27.824 s, std=3.863 s
+  [csifish] presign N=32 s=16 done: size=4.5 KiB, mean=24.863 s, std=1.344 s
+  [csifish] presign N=32 s=32 done: size=3.9 KiB, mean=24.458 s, std=3.758 s
+  [csifish] presign N=32 s=64 done: size=3.6 KiB, mean=23.745 s, std=3.894 s
+  [csifish] presign N=64 s=1 done: size=7.2 KiB, mean=66.855 s, std=189.2 ms
+  [csifish] presign N=64 s=2 done: size=6.3 KiB, mean=62.790 s, std=4.771 s
+  [csifish] presign N=64 s=4 done: size=5.3 KiB, mean=52.985 s, std=3.189 s
+  [csifish] presign N=64 s=8 done: size=5.0 KiB, mean=47.053 s, std=145.7 ms
+  [csifish] presign N=64 s=16 done: size=4.3 KiB, mean=48.315 s, std=10.377 s
+  [csifish] presign N=64 s=32 done: size=4.0 KiB, mean=42.552 s, std=5.144 s
+  [csifish] presign N=64 s=64 done: size=3.6 KiB, mean=38.761 s, std=2.631 s
+  [csifish] presign N=128 s=1 done: size=6.9 KiB, mean=122.118 s, std=6.288 s
+  [csifish] presign N=128 s=2 done: size=5.8 KiB, mean=100.194 s, std=5.157 s
+  [csifish] presign N=128 s=4 done: size=5.4 KiB, mean=99.617 s, std=10.417 s
+  [csifish] presign N=128 s=8 done: size=4.7 KiB, mean=81.129 s, std=186.8 ms
+  [csifish] presign N=128 s=16 done: size=4.3 KiB, mean=80.297 s, std=6.338 s
+  [csifish] presign N=128 s=32 done: size=4.0 KiB, mean=70.577 s, std=119.9 ms
+  [csifish] presign N=128 s=64 done: size=3.6 KiB, mean=73.110 s, std=10.403 s
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/csifish_native_action.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/csifish_native_keygen.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/csifish_native_presign_sweep.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/csifish_native_table.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/csifish_native_table.tex
+Wrote:
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/csifish_native_action.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/csifish_native_keygen.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/csifish_native_presign_sweep.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/csifish_native_table.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/csifish_native_table.tex

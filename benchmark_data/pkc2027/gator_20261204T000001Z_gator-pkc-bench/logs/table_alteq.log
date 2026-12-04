@@ -1,0 +1,30 @@
+[alteq] s=1 N=32 R=26: running 100 trial(s)
+[alteq] s=1 done: pSign=0.059s, sign=0.055s, pSig=40.4 KiB
+[alteq] s=2 N=32 R=22: running 100 trial(s)
+[alteq] s=2 done: pSign=0.051s, sign=0.046s, pSig=34.2 KiB
+[alteq] s=4 N=64 R=16: running 100 trial(s)
+[alteq] s=4 done: pSign=0.076s, sign=0.068s, pSig=25.4 KiB
+[alteq] s=8 N=32 R=16: running 100 trial(s)
+[alteq] s=8 done: pSign=0.039s, sign=0.034s, pSig=24.9 KiB
+[alteq] s=16 N=64 R=13: running 100 trial(s)
+Traceback (most recent call last):
+  File "~/GATOR/benchmark.py", line 62, in <module>
+    main()
+    ~~~~^^
+  File "~/GATOR/benchmark.py", line 58, in main
+    module.main(args)
+    ~~~~~~~~~~~^^^^^^
+  File "~/GATOR/bench/standard_benchmark.py", line 193, in main
+    rows = run_standard_benchmarks(
+        actions=actions,
+    ...<3 lines>...
+        message=args.message,
+    )
+  File "~/GATOR/bench/standard_benchmark.py", line 143, in run_standard_benchmarks
+    run_trial(action_name, impl_type, s, message)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/GATOR/bench/standard_benchmark.py", line 41, in run_trial
+    adaptor = AS.run_protocol(action_name, impl_type, s=s, message=message)
+  File "~/GATOR/AS.py", line 217, in run_protocol
+    raise RuntimeError("presignature preverification failed")
+RuntimeError: presignature preverification failed

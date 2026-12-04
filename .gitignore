@@ -24,3 +24,4 @@ benchmark_data/*
 !benchmark_data/less_native_keygen.csv
 !benchmark_data/meds_native_keygen.csv
 !benchmark_data/alteq_native_keygen.csv
+!benchmark_data/pkc2027/

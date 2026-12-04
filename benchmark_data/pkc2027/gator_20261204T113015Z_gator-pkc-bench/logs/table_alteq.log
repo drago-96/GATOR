@@ -1,0 +1,15 @@
+[alteq] s=1 N=32 R=26: running 100 trial(s)
+[alteq] s=1 done: pSign=0.059s, sign=0.055s, pSig=40.4 KiB
+[alteq] s=2 N=32 R=22: running 100 trial(s)
+[alteq] s=2 done: pSign=0.051s, sign=0.046s, pSig=34.2 KiB
+[alteq] s=4 N=64 R=16: running 100 trial(s)
+[alteq] s=4 done: pSign=0.075s, sign=0.068s, pSig=25.4 KiB
+[alteq] s=8 N=32 R=16: running 100 trial(s)
+[alteq] s=8 done: pSign=0.038s, sign=0.034s, pSig=24.9 KiB
+[alteq] s=16 N=64 R=13: running 100 trial(s)
+[alteq] s=16 done: pSign=0.065s, sign=0.056s, pSig=20.6 KiB
+[alteq] s=32 N=32 R=13: running 100 trial(s)
+[alteq] s=32 done: pSign=0.034s, sign=0.029s, pSig=20.2 KiB
+[alteq] s=64 N=128 R=10: running 100 trial(s)
+[alteq] s=64 done: pSign=0.108s, sign=0.090s, pSig=16.2 KiB
+Wrote ~/GATOR/deploy/results/gator_20261204T113015Z_gator-pkc-bench/tables/alteq_standard_full.csv

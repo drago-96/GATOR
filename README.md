@@ -47,7 +47,7 @@ elsewhere, set `OPENSSL_DIR` or `OPENSSL_ROOT_DIR`.
 |-- deploy/                # Scripts to set up a benchmark machine and run all benchmarks
 |-- Puncturable_PRF/       # Native puncturable PRF used by the signature scheme
 |-- bench/                 # Benchmark, parameter-search, plotting, and table-formatting scripts
-|-- benchmark_data/        # Generated and checked-in benchmark CSVs, plots, and tables
+|-- benchmark_data/        # Benchmark CSVs, plots, and tables (camera-ready: benchmark_data/pkc2027/)
 |-- cmake/                 # CMake helpers for shared native cores and generated params
 |-- tests/                 # Unit, native-binding, and interop tests
 |-- benchmark.py           # Dispatcher for scripts under bench/

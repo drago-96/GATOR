@@ -1,0 +1,84 @@
+date_utc: 2026-12-03T23:55:11Z
+host: gator-pkc-bench
+uname: Linux gator-pkc-bench 7.0.0-1018-gcp #20-Ubuntu SMP PREEMPT Thu Nov 12 22:17:53 UTC 2026 x86_64 GNU/Linux
+cpu: INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+cpu_flags: aes avx2 bmi2 avx512f sha_ni vaes 
+nproc: 4
+smt_active: 1
+pin_cpu: 1 (taskset: /usr/bin/taskset)
+--- lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           52 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+CPU family:                              6
+Model:                                   207
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                2
+BogoMIPS:                                4600.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               96 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                4 MiB (2 instances)
+L3 cache:                                260 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+--- memory
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       572Mi        13Gi       1.1Mi       1.2Gi        14Gi
+Swap:             0B          0B          0B
+--- os-release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+--- toolchain
+cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+cmake version 4.2.3
+python: ~/GATOR/deploy/.venv/bin/python (Python 3.14.4)
+matplotlib      3.11.2
+numpy           2.5.5
+pybind11        3.1.0
+--- sources
+repo_commit: 75e804b8c72326f08a778414ec945c609a223e52
+repo_modified_tracked_files: 0
+ a7ccb87e23d9fd11c3d9de3da86b16d7749aa002 native_signatures/CSI-FiSh (heads/master)
+ c57593900d4fd68f643d053b24f229e9dea43aea native_signatures/LESS (v1.0.0-70-gc575939)
+ cb7df5b690a0086cbdd932b66cd4e3a511553a09 native_signatures/MEDS (v1.1.0)
+alteq_tree_digest: a8349eae1760a23dba0facf5aac895e62a059bf334a19c3781d05a20e05ca05e (expected a8349eae1760a23dba0facf5aac895e62a059bf334a19c3781d05a20e05ca05e)

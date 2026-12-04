@@ -1,5 +1,10 @@
 # Benchmark data used in the paper
 
+**Camera-ready version (PKC 2027):** the data behind the final tables and figure is in
+[`pkc2027/`](pkc2027/README.md), measured on a single machine (Intel Xeon Platinum 8581C).
+The files directly in this directory are the data of the submitted version, described
+below.
+
 This directory includes the raw CSV files needed to reproduce the paper's
 standard tables and cross-action tradeoff plot. Sizes in the CSV files are raw
 bytes and timings are seconds. Timing columns contain arithmetic means and

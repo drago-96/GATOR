@@ -1,0 +1,15 @@
+[less] s=1 N=16 R=32: running 100 trial(s)
+[less] s=1 done: pSign=0.139s, sign=0.133s, pSig=53.7 KiB
+[less] s=2 N=32 R=22: running 100 trial(s)
+[less] s=2 done: pSign=0.198s, sign=0.180s, pSig=37.6 KiB
+[less] s=4 N=64 R=16: running 100 trial(s)
+[less] s=4 done: pSign=0.289s, sign=0.256s, pSig=27.9 KiB
+[less] s=8 N=32 R=16: running 100 trial(s)
+[less] s=8 done: pSign=0.149s, sign=0.130s, pSig=27.4 KiB
+[less] s=16 N=16 R=16: running 100 trial(s)
+[less] s=16 done: pSign=0.081s, sign=0.071s, pSig=26.9 KiB
+[less] s=32 N=32 R=13: running 100 trial(s)
+[less] s=32 done: pSign=0.141s, sign=0.115s, pSig=22.3 KiB
+[less] s=64 N=16 R=13: running 100 trial(s)
+[less] s=64 done: pSign=0.094s, sign=0.076s, pSig=21.8 KiB
+Wrote ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/tables/less_standard_full.csv

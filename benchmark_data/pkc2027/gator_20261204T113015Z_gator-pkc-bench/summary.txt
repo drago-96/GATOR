@@ -1,0 +1,6 @@
+build native modules                         PASS       2s  ~/GATOR/deploy/results/gator_20261204T113015Z_gator-pkc-bench/logs/build.log
+table: alteq                                 PASS     504s  ~/GATOR/deploy/results/gator_20261204T113015Z_gator-pkc-bench/logs/table_alteq.log
+table format: alteq                          PASS       0s  ~/GATOR/deploy/results/gator_20261204T113015Z_gator-pkc-bench/logs/table_format_alteq.log
+sweep: alteq                                 PASS    1939s  ~/GATOR/deploy/results/gator_20261204T113015Z_gator-pkc-bench/logs/sweep_alteq.log
+plot (Fig. 7, pdf)                           PASS       1s  ~/GATOR/deploy/results/gator_20261204T113015Z_gator-pkc-bench/logs/plot_pdf.log
+plot (Fig. 7, png)                           PASS       0s  ~/GATOR/deploy/results/gator_20261204T113015Z_gator-pkc-bench/logs/plot_png.log

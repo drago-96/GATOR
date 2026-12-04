@@ -1,0 +1,110 @@
+Running alteq: micro=100/100 trials, sweep=10 trials, max_n=full, max_s=full
+  [alteq] action timing s=1 done: mean=41.3 us, std=5.0 us
+  [alteq] action timing s=2 done: mean=40.2 us, std=1.8 us
+  [alteq] action timing s=4 done: mean=40.0 us, std=1.4 us
+  [alteq] action timing s=8 done: mean=40.1 us, std=1.6 us
+  [alteq] action timing s=16 done: mean=40.1 us, std=1.7 us
+  [alteq] action timing s=32 done: mean=40.1 us, std=1.5 us
+  [alteq] action timing s=64 done: mean=40.1 us, std=1.9 us
+  [alteq] keygen s=1 done: pk=1.1 KiB, mean=104.3 us, std=2.9 us
+  [alteq] keygen s=2 done: pk=2.3 KiB, mean=207.7 us, std=3.9 us
+  [alteq] keygen s=4 done: pk=4.5 KiB, mean=413.7 us, std=5.2 us
+  [alteq] keygen s=8 done: pk=9.0 KiB, mean=824.2 us, std=5.6 us
+  [alteq] keygen s=16 done: pk=18.0 KiB, mean=1.6 ms, std=6.9 us
+  [alteq] keygen s=32 done: pk=36.0 KiB, mean=3.3 ms, std=8.1 us
+  [alteq] keygen s=64 done: pk=72.0 KiB, mean=6.6 ms, std=12.5 us
+  [alteq] presign N=2 s=1 done: size=182.6 KiB, mean=29.1 ms, std=611.4 us
+  [alteq] presign N=2 s=2 done: size=91.3 KiB, mean=14.6 ms, std=171.0 us
+  [alteq] presign N=2 s=4 done: size=61.4 KiB, mean=10.4 ms, std=467.8 us
+  [alteq] presign N=2 s=8 done: size=45.7 KiB, mean=7.9 ms, std=242.2 us
+  [alteq] presign N=2 s=16 done: size=37.1 KiB, mean=6.8 ms, std=212.3 us
+  [alteq] presign N=2 s=32 done: size=31.4 KiB, mean=6.5 ms, std=335.6 us
+  [alteq] presign N=2 s=64 done: size=27.1 KiB, mean=7.3 ms, std=302.1 us
+  [alteq] presign N=4 s=1 done: size=93.3 KiB, mean=22.4 ms, std=86.4 us
+  [alteq] presign N=4 s=2 done: size=62.7 KiB, mean=15.5 ms, std=539.8 us
+  [alteq] presign N=4 s=4 done: size=46.7 KiB, mean=12.0 ms, std=830.3 us
+  [alteq] presign N=4 s=8 done: size=37.9 KiB, mean=9.9 ms, std=721.3 us
+  [alteq] presign N=4 s=16 done: size=32.1 KiB, mean=8.7 ms, std=339.8 us
+  [alteq] presign N=4 s=32 done: size=27.7 KiB, mean=8.6 ms, std=780.0 us
+  [alteq] presign N=4 s=64 done: size=23.4 KiB, mean=8.6 ms, std=382.8 us
+  [alteq] presign N=8 s=1 done: size=64.1 KiB, mean=25.7 ms, std=107.4 us
+  [alteq] presign N=8 s=2 done: size=47.7 KiB, mean=20.0 ms, std=959.9 us
+  [alteq] presign N=8 s=4 done: size=38.8 KiB, mean=16.5 ms, std=914.4 us
+  [alteq] presign N=8 s=8 done: size=32.8 KiB, mean=14.6 ms, std=1.2 ms
+  [alteq] presign N=8 s=16 done: size=28.3 KiB, mean=13.1 ms, std=1.1 ms
+  [alteq] presign N=8 s=32 done: size=23.9 KiB, mean=11.6 ms, std=973.2 us
+  [alteq] presign N=8 s=64 done: size=22.4 KiB, mean=12.4 ms, std=1.1 ms
+  [alteq] presign N=16 s=1 done: size=48.7 KiB, mean=36.4 ms, std=1.7 ms
+  [alteq] presign N=16 s=2 done: size=39.6 KiB, mean=31.3 ms, std=2.4 ms
+  [alteq] presign N=16 s=4 done: size=33.5 KiB, mean=26.7 ms, std=1.8 ms
+  [alteq] presign N=16 s=8 done: size=28.9 KiB, mean=23.2 ms, std=2.5 ms
+  [alteq] presign N=16 s=16 done: size=24.4 KiB, mean=20.0 ms, std=3.0 ms
+  [alteq] presign N=16 s=32 done: size=22.9 KiB, mean=19.5 ms, std=1.4 ms
+  [alteq] presign N=16 s=64 done: size=19.8 KiB, mean=18.6 ms, std=1.4 ms
+  [alteq] presign N=32 s=1 done: size=40.4 KiB, mean=57.6 ms, std=3.0 ms
+  [alteq] presign N=32 s=2 done: size=34.2 KiB, mean=49.5 ms, std=3.6 ms
+  [alteq] presign N=32 s=4 done: size=29.5 KiB, mean=44.6 ms, std=4.6 ms
+  [alteq] presign N=32 s=8 done: size=24.9 KiB, mean=36.8 ms, std=2.1 ms
+  [alteq] presign N=32 s=16 done: size=23.3 KiB, mean=38.5 ms, std=8.4 ms
+  [alteq] presign N=32 s=32 done: size=20.2 KiB, mean=34.2 ms, std=5.9 ms
+  [alteq] presign N=32 s=64 done: size=18.7 KiB, mean=32.5 ms, std=5.6 ms
+  [alteq] presign N=64 s=1 done: size=34.9 KiB, mean=98.7 ms, std=3.9 ms
+  [alteq] presign N=64 s=2 done: size=30.1 KiB, mean=91.1 ms, std=7.4 ms
+  [alteq] presign N=64 s=4 done: size=25.4 KiB, mean=72.7 ms, std=3.5 ms
+  [alteq] presign N=64 s=8 done: size=23.8 KiB, mean=69.3 ms, std=5.6 ms
+  [alteq] presign N=64 s=16 done: size=20.6 KiB, mean=63.2 ms, std=6.3 ms
+  [alteq] presign N=64 s=32 done: size=19.0 KiB, mean=57.5 ms, std=4.2 ms
+  [alteq] presign N=64 s=64 done: size=17.5 KiB, mean=60.8 ms, std=8.7 ms
+  [alteq] presign N=128 s=1 done: size=30.7 KiB, mean=183.4 ms, std=20.5 ms
+  [alteq] presign N=128 s=2 done: size=25.9 KiB, mean=152.2 ms, std=10.9 ms
+  [alteq] presign N=128 s=4 done: size=24.3 KiB, mean=144.8 ms, std=11.4 ms
+  [alteq] presign N=128 s=8 done: size=21.0 KiB, mean=136.1 ms, std=16.3 ms
+  [alteq] presign N=128 s=16 done: size=19.4 KiB, mean=119.1 ms, std=14.4 ms
+  [alteq] presign N=128 s=32 done: size=17.8 KiB, mean=112.2 ms, std=9.0 ms
+  [alteq] presign N=128 s=64 done: size=16.2 KiB, mean=113.6 ms, std=17.0 ms
+  [alteq] presign N=256 s=1 done: size=26.4 KiB, mean=339.9 ms, std=52.9 ms
+  [alteq] presign N=256 s=2 done: size=24.7 KiB, mean=306.9 ms, std=22.3 ms
+  [alteq] presign N=256 s=4 done: size=21.4 KiB, mean=281.5 ms, std=32.4 ms
+  [alteq] presign N=256 s=8 done: size=19.8 KiB, mean=274.1 ms, std=42.5 ms
+  [alteq] presign N=256 s=16 done: size=18.1 KiB, mean=222.3 ms, std=10.5 ms
+  [alteq] presign N=256 s=32 done: size=16.5 KiB, mean=228.0 ms, std=46.1 ms
+  [alteq] presign N=256 s=64 done: size=16.5 KiB, mean=235.5 ms, std=32.6 ms
+  [alteq] presign N=512 s=1 done: size=25.2 KiB, mean=720.8 ms, std=73.4 ms
+  [alteq] presign N=512 s=2 done: size=21.8 KiB, mean=583.1 ms, std=26.8 ms
+  [alteq] presign N=512 s=4 done: size=20.2 KiB, mean=613.0 ms, std=67.5 ms
+  [alteq] presign N=512 s=8 done: size=18.5 KiB, mean=563.9 ms, std=79.5 ms
+  [alteq] presign N=512 s=16 done: size=16.8 KiB, mean=492.8 ms, std=72.3 ms
+  [alteq] presign N=512 s=32 done: size=16.8 KiB, mean=501.9 ms, std=91.8 ms
+  [alteq] presign N=512 s=64 done: size=15.1 KiB, mean=488.0 ms, std=124.7 ms
+  [alteq] presign N=1024 s=1 done: size=22.3 KiB, mean=1.446 s, std=87.4 ms
+  [alteq] presign N=1024 s=2 done: size=20.5 KiB, mean=1.313 s, std=124.7 ms
+  [alteq] presign N=1024 s=4 done: size=18.8 KiB, mean=1.182 s, std=54.0 ms
+  [alteq] presign N=1024 s=8 done: size=17.1 KiB, mean=1.174 s, std=210.9 ms
+  [alteq] presign N=1024 s=16 done: size=17.1 KiB, mean=1.105 s, std=64.4 ms
+  [alteq] presign N=1024 s=32 done: size=15.4 KiB, mean=1.026 s, std=123.0 ms
+  [alteq] presign N=1024 s=64 done: size=13.7 KiB, mean=935.0 ms, std=114.2 ms
+  [alteq] presign N=2048 s=1 done: size=20.9 KiB, mean=3.509 s, std=11.9 ms
+  [alteq] presign N=2048 s=2 done: size=19.2 KiB, mean=3.467 s, std=598.5 ms
+  [alteq] presign N=2048 s=4 done: size=17.4 KiB, mean=3.052 s, std=180.3 ms
+  [alteq] presign N=2048 s=8 done: size=17.4 KiB, mean=3.042 s, std=223.7 ms
+  [alteq] presign N=2048 s=16 done: size=15.7 KiB, mean=2.784 s, std=298.2 ms
+  [alteq] presign N=2048 s=32 done: size=14.0 KiB, mean=2.394 s, std=133.2 ms
+  [alteq] presign N=2048 s=64 done: size=14.0 KiB, mean=2.664 s, std=383.5 ms
+  [alteq] presign N=4096 s=1 done: size=19.5 KiB, mean=11.015 s, std=209.9 ms
+  [alteq] presign N=4096 s=2 done: size=17.8 KiB, mean=10.060 s, std=349.2 ms
+  [alteq] presign N=4096 s=4 done: size=17.8 KiB, mean=10.174 s, std=557.4 ms
+  [alteq] presign N=4096 s=8 done: size=16.0 KiB, mean=9.077 s, std=441.7 ms
+  [alteq] presign N=4096 s=16 done: size=14.2 KiB, mean=7.943 s, std=248.2 ms
+  [alteq] presign N=4096 s=32 done: size=14.2 KiB, mean=8.200 s, std=421.6 ms
+  [alteq] presign N=4096 s=64 done: size=14.2 KiB, mean=8.179 s, std=381.0 ms
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/alteq_native_action.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/alteq_native_keygen.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/alteq_native_presign_sweep.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/alteq_native_table.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/alteq_native_table.tex
+Wrote:
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/alteq_native_action.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/alteq_native_keygen.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/alteq_native_presign_sweep.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/alteq_native_table.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/alteq_native_table.tex

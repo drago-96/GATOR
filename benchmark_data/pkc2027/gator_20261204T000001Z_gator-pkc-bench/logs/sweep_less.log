@@ -1,0 +1,110 @@
+Running less: micro=100/100 trials, sweep=10 trials, max_n=full, max_s=full
+  [less] action timing s=1 done: mean=204.9 us, std=7.8 us
+  [less] action timing s=2 done: mean=202.7 us, std=4.7 us
+  [less] action timing s=4 done: mean=202.5 us, std=4.5 us
+  [less] action timing s=8 done: mean=202.0 us, std=4.6 us
+  [less] action timing s=16 done: mean=202.5 us, std=5.3 us
+  [less] action timing s=32 done: mean=202.7 us, std=4.2 us
+  [less] action timing s=64 done: mean=203.1 us, std=4.8 us
+  [less] keygen s=1 done: pk=13.6 KiB, mean=207.7 us, std=4.6 us
+  [less] keygen s=2 done: pk=27.2 KiB, mean=416.4 us, std=6.8 us
+  [less] keygen s=4 done: pk=54.4 KiB, mean=824.2 us, std=10.1 us
+  [less] keygen s=8 done: pk=108.9 KiB, mean=1.6 ms, std=17.7 us
+  [less] keygen s=16 done: pk=217.7 KiB, mean=3.3 ms, std=40.9 us
+  [less] keygen s=32 done: pk=435.4 KiB, mean=6.6 ms, std=62.4 us
+  [less] keygen s=64 done: pk=870.8 KiB, mean=13.2 ms, std=136.2 us
+  [less] presign N=2 s=1 done: size=202.6 KiB, mean=93.9 ms, std=2.8 ms
+  [less] presign N=2 s=2 done: size=101.3 KiB, mean=47.5 ms, std=1.2 ms
+  [less] presign N=2 s=4 done: size=68.1 KiB, mean=33.1 ms, std=1.1 ms
+  [less] presign N=2 s=8 done: size=50.7 KiB, mean=27.0 ms, std=1.1 ms
+  [less] presign N=2 s=16 done: size=41.2 KiB, mean=25.4 ms, std=808.1 us
+  [less] presign N=2 s=32 done: size=34.9 KiB, mean=28.1 ms, std=625.3 us
+  [less] presign N=2 s=64 done: size=30.1 KiB, mean=38.6 ms, std=1.9 ms
+  [less] presign N=4 s=1 done: size=103.3 KiB, mean=78.0 ms, std=1.6 ms
+  [less] presign N=4 s=2 done: size=69.4 KiB, mean=53.7 ms, std=1.4 ms
+  [less] presign N=4 s=4 done: size=51.7 KiB, mean=40.6 ms, std=1.1 ms
+  [less] presign N=4 s=8 done: size=42.0 KiB, mean=35.2 ms, std=1.7 ms
+  [less] presign N=4 s=16 done: size=35.6 KiB, mean=34.8 ms, std=2.5 ms
+  [less] presign N=4 s=32 done: size=30.7 KiB, mean=37.5 ms, std=3.8 ms
+  [less] presign N=4 s=64 done: size=25.9 KiB, mean=45.3 ms, std=2.1 ms
+  [less] presign N=8 s=1 done: size=70.8 KiB, mean=96.0 ms, std=3.5 ms
+  [less] presign N=8 s=2 done: size=52.7 KiB, mean=73.8 ms, std=4.1 ms
+  [less] presign N=8 s=4 done: size=42.8 KiB, mean=59.8 ms, std=2.0 ms
+  [less] presign N=8 s=8 done: size=36.2 KiB, mean=53.9 ms, std=3.4 ms
+  [less] presign N=8 s=16 done: size=31.3 KiB, mean=48.7 ms, std=287.8 us
+  [less] presign N=8 s=32 done: size=26.4 KiB, mean=51.8 ms, std=5.9 ms
+  [less] presign N=8 s=64 done: size=24.7 KiB, mean=63.3 ms, std=6.6 ms
+  [less] presign N=16 s=1 done: size=53.7 KiB, mean=137.1 ms, std=4.4 ms
+  [less] presign N=16 s=2 done: size=43.6 KiB, mean=119.8 ms, std=7.8 ms
+  [less] presign N=16 s=4 done: size=36.9 KiB, mean=99.7 ms, std=8.4 ms
+  [less] presign N=16 s=8 done: size=31.9 KiB, mean=88.3 ms, std=6.6 ms
+  [less] presign N=16 s=16 done: size=26.9 KiB, mean=79.4 ms, std=7.6 ms
+  [less] presign N=16 s=32 done: size=25.2 KiB, mean=85.3 ms, std=9.7 ms
+  [less] presign N=16 s=64 done: size=21.8 KiB, mean=96.2 ms, std=23.4 ms
+  [less] presign N=32 s=1 done: size=44.4 KiB, mean=226.9 ms, std=11.6 ms
+  [less] presign N=32 s=2 done: size=37.6 KiB, mean=196.1 ms, std=12.0 ms
+  [less] presign N=32 s=4 done: size=32.5 KiB, mean=168.4 ms, std=12.6 ms
+  [less] presign N=32 s=8 done: size=27.4 KiB, mean=152.8 ms, std=19.7 ms
+  [less] presign N=32 s=16 done: size=25.7 KiB, mean=135.0 ms, std=3.0 ms
+  [less] presign N=32 s=32 done: size=22.3 KiB, mean=133.0 ms, std=13.4 ms
+  [less] presign N=32 s=64 done: size=20.5 KiB, mean=159.7 ms, std=25.5 ms
+  [less] presign N=64 s=1 done: size=38.3 KiB, mean=386.9 ms, std=32.7 ms
+  [less] presign N=64 s=2 done: size=33.1 KiB, mean=344.5 ms, std=27.8 ms
+  [less] presign N=64 s=4 done: size=27.9 KiB, mean=277.9 ms, std=14.8 ms
+  [less] presign N=64 s=8 done: size=26.1 KiB, mean=276.1 ms, std=25.7 ms
+  [less] presign N=64 s=16 done: size=22.7 KiB, mean=256.6 ms, std=44.0 ms
+  [less] presign N=64 s=32 done: size=20.9 KiB, mean=293.0 ms, std=67.4 ms
+  [less] presign N=64 s=64 done: size=19.2 KiB, mean=288.5 ms, std=83.7 ms
+  [less] presign N=128 s=1 done: size=33.7 KiB, mean=659.7 ms, std=45.1 ms
+  [less] presign N=128 s=2 done: size=28.4 KiB, mean=566.1 ms, std=46.8 ms
+  [less] presign N=128 s=4 done: size=26.6 KiB, mean=526.1 ms, std=43.3 ms
+  [less] presign N=128 s=8 done: size=23.1 KiB, mean=494.6 ms, std=76.2 ms
+  [less] presign N=128 s=16 done: size=21.3 KiB, mean=468.4 ms, std=111.4 ms
+  [less] presign N=128 s=32 done: size=19.5 KiB, mean=500.0 ms, std=102.4 ms
+  [less] presign N=128 s=64 done: size=17.8 KiB, mean=508.2 ms, std=140.5 ms
+  [less] presign N=256 s=1 done: size=28.9 KiB, mean=1.158 s, std=118.1 ms
+  [less] presign N=256 s=2 done: size=27.1 KiB, mean=1.072 s, std=93.6 ms
+  [less] presign N=256 s=4 done: size=23.5 KiB, mean=925.0 ms, std=60.1 ms
+  [less] presign N=256 s=8 done: size=21.7 KiB, mean=867.4 ms, std=64.4 ms
+  [less] presign N=256 s=16 done: size=19.9 KiB, mean=893.4 ms, std=173.6 ms
+  [less] presign N=256 s=32 done: size=18.1 KiB, mean=897.0 ms, std=263.1 ms
+  [less] presign N=256 s=64 done: size=18.1 KiB, mean=879.8 ms, std=128.7 ms
+  [less] presign N=512 s=1 done: size=27.5 KiB, mean=2.256 s, std=338.0 ms
+  [less] presign N=512 s=2 done: size=23.9 KiB, mean=1.833 s, std=115.4 ms
+  [less] presign N=512 s=4 done: size=22.0 KiB, mean=1.823 s, std=267.1 ms
+  [less] presign N=512 s=8 done: size=20.2 KiB, mean=1.677 s, std=278.7 ms
+  [less] presign N=512 s=16 done: size=18.4 KiB, mean=1.593 s, std=218.4 ms
+  [less] presign N=512 s=32 done: size=18.4 KiB, mean=1.585 s, std=174.6 ms
+  [less] presign N=512 s=64 done: size=16.5 KiB, mean=1.612 s, std=311.8 ms
+  [less] presign N=1024 s=1 done: size=24.3 KiB, mean=3.942 s, std=286.1 ms
+  [less] presign N=1024 s=2 done: size=22.4 KiB, mean=3.675 s, std=288.8 ms
+  [less] presign N=1024 s=4 done: size=20.6 KiB, mean=3.877 s, std=966.4 ms
+  [less] presign N=1024 s=8 done: size=18.7 KiB, mean=3.430 s, std=693.4 ms
+  [less] presign N=1024 s=16 done: size=18.7 KiB, mean=3.221 s, std=476.7 ms
+  [less] presign N=1024 s=32 done: size=16.8 KiB, mean=3.080 s, std=756.8 ms
+  [less] presign N=1024 s=64 done: size=15.0 KiB, mean=3.476 s, std=850.3 ms
+  [less] presign N=2048 s=1 done: size=22.8 KiB, mean=8.039 s, std=1.529 s
+  [less] presign N=2048 s=2 done: size=20.9 KiB, mean=7.870 s, std=1.662 s
+  [less] presign N=2048 s=4 done: size=19.0 KiB, mean=6.225 s, std=482.7 ms
+  [less] presign N=2048 s=8 done: size=19.0 KiB, mean=6.538 s, std=868.7 ms
+  [less] presign N=2048 s=16 done: size=17.1 KiB, mean=6.087 s, std=937.4 ms
+  [less] presign N=2048 s=32 done: size=15.2 KiB, mean=5.913 s, std=1.139 s
+  [less] presign N=2048 s=64 done: size=15.2 KiB, mean=6.723 s, std=1.319 s
+  [less] presign N=4096 s=1 done: size=21.2 KiB, mean=13.615 s, std=931.7 ms
+  [less] presign N=4096 s=2 done: size=19.3 KiB, mean=12.779 s, std=1.505 s
+  [less] presign N=4096 s=4 done: size=19.3 KiB, mean=13.322 s, std=1.627 s
+  [less] presign N=4096 s=8 done: size=17.4 KiB, mean=12.315 s, std=2.071 s
+  [less] presign N=4096 s=16 done: size=15.5 KiB, mean=12.629 s, std=2.811 s
+  [less] presign N=4096 s=32 done: size=15.5 KiB, mean=14.544 s, std=4.497 s
+  [less] presign N=4096 s=64 done: size=15.5 KiB, mean=14.147 s, std=5.601 s
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/less_native_action.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/less_native_keygen.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/less_native_presign_sweep.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/less_native_table.csv
+  writing ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/less_native_table.tex
+Wrote:
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/less_native_action.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/less_native_keygen.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/less_native_presign_sweep.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/less_native_table.csv
+  ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/sweeps/less_native_table.tex

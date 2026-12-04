@@ -1,0 +1,15 @@
+[meds] s=1 N=32 R=26: running 100 trial(s)
+[meds] s=1 done: pSign=0.111s, sign=0.104s, pSig=35.9 KiB
+[meds] s=2 N=128 R=16: running 100 trial(s)
+[meds] s=2 done: pSign=0.286s, sign=0.255s, pSig=23.1 KiB
+[meds] s=4 N=64 R=16: running 100 trial(s)
+[meds] s=4 done: pSign=0.142s, sign=0.128s, pSig=22.6 KiB
+[meds] s=8 N=32 R=16: running 100 trial(s)
+[meds] s=8 done: pSign=0.072s, sign=0.065s, pSig=22.1 KiB
+[meds] s=16 N=64 R=13: running 100 trial(s)
+[meds] s=16 done: pSign=0.122s, sign=0.105s, pSig=18.4 KiB
+[meds] s=32 N=64 R=12: running 100 trial(s)
+[meds] s=32 done: pSign=0.122s, sign=0.098s, pSig=17.0 KiB
+[meds] s=64 N=128 R=10: running 100 trial(s)
+[meds] s=64 done: pSign=0.216s, sign=0.165s, pSig=14.5 KiB
+Wrote ~/GATOR/deploy/results/gator_20261204T000001Z_gator-pkc-bench/tables/meds_standard_full.csv
