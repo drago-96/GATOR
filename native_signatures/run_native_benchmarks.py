@@ -267,6 +267,11 @@ def gmp_flags() -> list[str]:
     return [f"-I{prefix}/include", f"-L{prefix}/lib"] if prefix else []
 
 
+def short_hostname() -> str:
+    """Host name without domain: cloud FQDNs can include the project ID."""
+    return socket.gethostname().split(".")[0]
+
+
 def is_x86() -> bool:
     return machine() in X86
 
@@ -350,7 +355,7 @@ def main(argv: list[str] | None = None) -> None:
         print(sum(1 for recipe in RECIPES.values() if runnable(recipe)))
         return
     names = list(RECIPES) if args.schemes == "all" else args.schemes.split(",")
-    out = args.out or HERE / "results" / f"{socket.gethostname()}.csv"
+    out = args.out or HERE / "results" / f"{short_hostname()}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     compiler_version = run([args.cc, "--version"])
     compiler = compiler_version.splitlines()[0]
@@ -376,7 +381,7 @@ def main(argv: list[str] | None = None) -> None:
             row.update(
                 recipe=name,
                 date=dt.datetime.now().isoformat(timespec="seconds"),
-                host=socket.gethostname(),
+                host=short_hostname(),
                 machine=platform.machine(),
                 cpu=cpu_model(),
                 compiler=compiler,

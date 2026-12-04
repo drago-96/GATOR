@@ -70,8 +70,9 @@ machine_info() {
   local f="$1"
   {
     echo "date_utc: $(date -u +%FT%TZ)"
-    echo "host: $(hostname)"
-    echo "uname: $(uname -a)"
+    # short host name only: cloud FQDNs can include the project ID
+    echo "host: $(short_host)"
+    echo "uname: $(uname -srvm)"
     if [ -r /proc/cpuinfo ]; then
       echo "cpu: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
       echo "cpu_flags: $(grep -m1 '^flags' /proc/cpuinfo | tr ' ' '\n' | grep -E '^(avx2|avx512f|aes|bmi2|sha_ni|vaes)$' | tr '\n' ' ')"
