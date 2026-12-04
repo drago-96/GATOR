@@ -26,7 +26,7 @@ contains two cores, so upstream symbol names are kept as they are.
 |---|---|---|---|
 | LESS | `native_signatures/LESS` | v2.0.0 (`c575939`) | none |
 | MEDS | `native_signatures/MEDS` | v1.1.0 (`cb7df5b`) | one added function (`pmod_mat_rref`), in a separate file |
-| ALTEQ | `native_signatures/ALTEQ` (downloaded) | `ALTEQ_code_2024.03.05` | three added functions, in a separate file that includes `atf.c`/`matrix.c` |
+| ALTEQ | `native_signatures/ALTEQ` (downloaded) | `ALTEQ_code_2024.03.05` | three added functions, in a separate file that includes `atf.c`/`matrix.c`; strictly reduced inverses (edge-case fix) |
 | CSIDH, CSI-FiSh | `native_signatures/CSI-FiSh` | `a7ccb87` (master) | build-time copies: `.hidden` in the x86-64 assembly; `rdtsc()` commented out off x86 |
 
 ## LESS
@@ -95,6 +95,21 @@ contains two cores, so upstream symbol names are kept as they are.
     GATOR's single action uses `ALTEQ_SINGLE_ACTION_LANES` lanes (default 1);
   - `matrixMulColumnsRight`: applies column factors, or their inverses, to a
     matrix with `matrix.c`'s column helpers.
+
+  It also fixes an upstream edge case. `reductionModuloP` and `inversionModuloP`
+  reduce lazily, to [0, 2^32) instead of [0, p) with p = 2^32 - 5, so a value v < 5
+  can come out as v + p. Upstream negates some of these values as `PRIME - x`, which
+  wraps around for x > p and is then off by 5 mod p. As a result, the inverse of a
+  column factor can be wrong when a diagonal entry is 1/2, 1/3 or 1/4, or when
+  another entry of the inverse is congruent to 1, ..., 4: about 1e-9 per entry.
+  This affects `columnInv_32_vec`, and through it `columnsDecomposition`, as well as
+  `invertingOnATF`. GATOR therefore:
+  - compiles `matrix.c` with `inversionModuloP` redirected (by a macro around the
+    `#include`) to `inversionModuloP_strict`, which reduces the inverse strictly;
+  - reduces the inverted diagonal and the inverse's entries strictly in
+    `invertingOnATFS`.
+
+  `tests/test_alteq.py` (`TestALTEQLazyReduction`) checks such inputs.
 - **Wrapper:** `GroupActions/ALTEQ/ALTEQAction.{hpp,cpp}` (C++) on top of
   `GroupActions/ALTEQ/alteq_action_wrapper.{c,h}` (C). The group is invertible
   n x n matrices, stored as column factors, acting on alternating trilinear

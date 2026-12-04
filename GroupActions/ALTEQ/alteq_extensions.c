@@ -10,10 +10,33 @@
  *  - actingOnATFS_n: upstream's actingOnATFS with nb_atf forms and vec_size lanes.
  *  - matrixMulColumnsRight: applies the column factors cols (or their inverses)
  *    to mat with matrix.c's columnMul_32_vec / columnInv_32_vec.
+ *
+ * Strict reduction (fix of an upstream edge case). Upstream's reductionModuloP and
+ * inversionModuloP reduce lazily, to [0, 2^32) instead of [0, PRIME), so a value
+ * v < 5 can come out as v + PRIME (PRIME = 2^32 - 5). Upstream negates some such
+ * values as PRIME - x, which wraps around for x > PRIME and is then off by 5 mod
+ * PRIME: the inverse of a column factor (columnInv_32_vec in matrix.c, used by
+ * columnsDecomposition, and invertingOnATF in atf.c) can be wrong when a diagonal
+ * entry is 1/2, 1/3 or 1/4, or when another entry of the inverse is congruent to
+ * 1, ..., 4. Each case has probability about 1e-9 per entry, but GATOR computes
+ * enough inverses for this to make pre-verification fail occasionally. Hence:
+ *  - matrix.c is compiled with inversionModuloP redirected to inversionModuloP_strict
+ *    (a strictly reduced inverse), which fixes columnInv_32_vec and with it
+ *    columnsDecomposition and matrixMulColumnsRight;
+ *  - invertingOnATFS reduces the inverted diagonal and the inverse's entries strictly.
  */
 
+#include "field.h"
+
+static uint32_t inversionModuloP_strict(const uint32_t a)
+{
+  return reductionStrict(inversionModuloP(a));
+}
+
 #include "atf.c"
+#define inversionModuloP inversionModuloP_strict
 #include "matrix.c"
+#undef inversionModuloP
 
 #include "alteq_extensions.h"
 
@@ -24,7 +47,7 @@ static void invert_diagonal_vec(uint32_t *diagonal, const int vec_size)
   int i, r;
   for(i=0;i<N;i++)
     for (r = 0; r < vec_size; r++)
-      diagonal[i*vec_size + r]=inversionModuloP(diagonal[i*vec_size + r]);
+      diagonal[i*vec_size + r]=inversionModuloP_strict(diagonal[i*vec_size + r]);
 }
 
 /* this one assumes every entry is already vectorized, including atf entries */
@@ -51,7 +74,7 @@ invertingOnATFS(uint32_t *atf_out, const uint32_t *atf_in, const uint32_t *colum
     for(i=0;i<N;i++)
       if (i!=j)
         for (r = 0; r < vec_size; r++)
-          column[i*vec_size + r]=reductionModuloP(multiplicationModuloP((PRIME-diagonal[j*vec_size + r]),columns[(j*N+i)*vec_size + r]));
+          column[i*vec_size + r]=reductionStrict(reductionModuloP(multiplicationModuloP((PRIME-diagonal[j*vec_size + r]),columns[(j*N+i)*vec_size + r])));
     for (r = 0; r < vec_size; r++)
       column[j*vec_size + r]=diagonal[j*vec_size + r];
     actingOnATFwColumn_vec32(atf, column, j, vec_size, buf);
